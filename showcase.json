@@ -1,7 +1,32 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "coursegrade",
+      "title": "EduGrade AI 評分助理",
+      "tagline": "AI 批次評分、信箱收件、講義出題",
+      "category": "edtech",
+      "date": "2026-11-28",
+      "video": "assets/showcase/coursegrade.mp4",
+      "cover": "assets/showcase/coursegrade.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/courseGrade",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Express",
+        "Gemini",
+        "Gmail API",
+        "Electron"
+      ],
+      "repo": "dofliu/courseGrade",
+      "duration": 30.1,
+      "title_en": "EduGrade AI Grading Assistant",
+      "tagline_en": "AI batch grading, Gmail intake and exams from your notes",
+      "video_en": "assets/showcase/coursegrade.en.mp4",
+      "cover_en": "assets/showcase/coursegrade.en.jpg"
+    },
     {
       "id": "light-saber",
       "title": "Light Saber 體感光劍",
