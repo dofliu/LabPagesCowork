@@ -1,7 +1,30 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "zimageui",
+      "title": "Z-Image AI 繪圖工作站",
+      "tagline": "本地顯卡跑的 AI 圖片與漫畫工作室",
+      "category": "personal_tools",
+      "date": "2026-11-29",
+      "video": "assets/showcase/zimageui.mp4",
+      "cover": "assets/showcase/zimageui.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/zImageUI",
+      "tech": [
+        "Python",
+        "Flask",
+        "Diffusers",
+        "MCP"
+      ],
+      "repo": "dofliu/zImageUI",
+      "duration": 30.1,
+      "title_en": "Z-Image AI Art Studio",
+      "tagline_en": "Local-GPU AI image and comic studio",
+      "video_en": "assets/showcase/zimageui.en.mp4",
+      "cover_en": "assets/showcase/zimageui.en.jpg"
+    },
     {
       "id": "coursegrade",
       "title": "EduGrade AI 評分助理",
