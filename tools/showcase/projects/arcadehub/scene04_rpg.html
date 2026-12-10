@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- doflab.cc 專案動畫 · 場景模板（品牌版：暖墨底 + 燒赭/暖金/深林綠）
+     規則：1920×1080 固定；動畫從頁面載入 t=0 起算；禁止外連資源（file:// 離線渲染）。
+     本地圖片放同層 assets/，用相對路徑 <img src="assets/shot_01.png">。
+     每景只改 <title>、.stage 的 --dur、以及 <div class="stage"> 內的內容。 -->
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>Scene04 RPG</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#15110d}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#f6efe3;position:relative}
+/* 品牌色 */
+:root{--paper:#faf6ef;--rust:#d2602f;--rust-deep:#b4451f;--gold:#d9ad5b;--forest:#5f9e86;--ink:#15110d}
+/* ── 背景：暖墨底 + 燒赭/暖金光暈 + 紙紋格線 + 暗角 ── */
+.bg{position:absolute;inset:0;background:
+ radial-gradient(1200px 800px at 22% 18%,rgba(210,96,47,.17),transparent 62%),
+ radial-gradient(1100px 760px at 80% 84%,rgba(217,173,91,.14),transparent 60%),
+ linear-gradient(160deg,#241c15 0%,#15110d 58%,#0d0a07 100%)}
+.aur{position:absolute;width:1500px;height:1500px;border-radius:50%;filter:blur(90px);opacity:.45;mix-blend-mode:screen}
+.aur.a{background:radial-gradient(circle,rgba(210,96,47,.30),transparent 62%);left:-460px;top:-560px;animation:drift1 22s ease-in-out infinite alternate}
+.aur.b{background:radial-gradient(circle,rgba(95,158,134,.26),transparent 62%);right:-520px;bottom:-620px;animation:drift2 26s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-130px,-80px) scale(1.08)}}
+.vig{position:absolute;inset:0;background:radial-gradient(1600px 1000px at 50% 46%,transparent 58%,rgba(0,0,0,.5) 100%);pointer-events:none}
+.grid{position:absolute;inset:0;opacity:.045;background-image:linear-gradient(rgba(246,239,227,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(246,239,227,.5) 1px,transparent 1px);background-size:64px 64px}
+/* 左下品牌浮水印（每景都在，維持系列感） */
+.mark{position:absolute;left:64px;bottom:48px;z-index:4;font-size:26px;font-weight:700;letter-spacing:.08em;color:rgba(246,239,227,.55)}
+.mark b{color:var(--rust)}
+/* ── 鏡頭慢推（--dur 設成本景秒數） ── */
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ --dur:7s;animation:cam var(--dur) ease-in-out both}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.05)}}
+/* ── 字體系統 ── */
+.kicker{font-size:30px;font-weight:700;letter-spacing:.5em;text-indent:.5em;color:var(--gold);text-transform:uppercase}
+.h1{font-size:112px;font-weight:900;line-height:1.14;text-align:center;letter-spacing:.01em;
+ background:linear-gradient(100deg,#fff8ec 18%,#f0c98a 52%,#e58a5c 84%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 8px 40px rgba(210,96,47,.22))}
+.sub{font-size:40px;font-weight:400;color:rgba(246,239,227,.8);text-align:center;line-height:1.6}
+.accent{color:var(--gold);font-weight:700}
+/* ── 元件 ── */
+.chip{display:inline-flex;align-items:center;gap:16px;padding:20px 38px;border-radius:999px;font-size:36px;font-weight:700;white-space:nowrap;
+ background:rgba(40,31,23,.85);border:1.5px solid rgba(217,173,91,.28);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.card{background:linear-gradient(165deg,rgba(44,34,25,.94),rgba(24,19,14,.95));border:1.5px solid rgba(217,173,91,.22);
+ border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.badge{display:inline-block;padding:12px 26px;border-radius:12px;font-size:28px;font-weight:700;white-space:nowrap;
+ background:rgba(210,96,47,.15);border:1.5px solid rgba(210,96,47,.5);color:#f3a57e}
+.badge.g{background:rgba(95,158,134,.15);border-color:rgba(95,158,134,.5);color:#9fd6c1}
+/* ── 真實素材版位 ── */
+.shot{width:1400px;max-height:760px;border-radius:22px;overflow:hidden;background:#100c09;
+ border:1.5px solid rgba(217,173,91,.25);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.shot img{display:block;width:100%;height:auto}
+.frame{width:480px;height:480px;border-radius:26px;overflow:hidden;background:#100c09;border:1.5px solid rgba(217,173,91,.22);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.logo{height:130px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+.hero-img{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);opacity:.36;filter:saturate(.8) contrast(.95)}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;--scrim:.78;
+ background:radial-gradient(1400px 900px at 50% 46%,rgba(13,10,7,calc(var(--scrim)*.55)),transparent 70%),
+ linear-gradient(180deg,rgba(21,17,13,calc(var(--scrim)*.9)),rgba(13,10,7,var(--scrim)))}
+/* ── 進場動畫工具類（--d 控延遲；注意：結尾 transform 會蓋掉 translate 置中） ── */
+.in{opacity:0;animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .8s cubic-bezier(.2,1.4,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+.glow{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 18px rgba(210,96,47,.25))}50%{filter:drop-shadow(0 0 42px rgba(210,96,47,.55))}}
+.in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
+.pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
+/* ▼▼ 本景專屬 CSS ▼▼ */
+
+:root{--yl:#ffd23f;--rd:#ff5d6c;--mt:#4de1a5;--bl:#6aa8ff;--gold:#ffd23f;--rust:#ff5d6c;--forest:#4de1a5}
+html,body{background:#0b0718}
+.bg{background:radial-gradient(1200px 800px at 16% 12%,rgba(255,210,63,.13),transparent 62%),
+ radial-gradient(1100px 760px at 86% 90%,rgba(255,93,108,.14),transparent 60%),
+ linear-gradient(165deg,#1d1240 0%,#0f0a26 55%,#06040f 100%)}
+.aur.a{background:radial-gradient(circle,rgba(255,210,63,.20),transparent 62%)}
+.aur.b{background:radial-gradient(circle,rgba(106,168,255,.22),transparent 62%)}
+.grid{opacity:.07;background-image:linear-gradient(rgba(255,210,63,.7) 1px,transparent 1px),linear-gradient(90deg,rgba(255,210,63,.7) 1px,transparent 1px);background-size:48px 48px}
+.scan{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.10;background:repeating-linear-gradient(0deg,rgba(0,0,0,.9) 0 2px,transparent 2px 5px)}
+.kicker{color:var(--yl)}
+.h1{font-family:"DejaVu Sans Mono","Noto Sans CJK TC",monospace;letter-spacing:-.02em;
+ background:linear-gradient(180deg,#fff7c9 10%,#ffd23f 52%,#ff8a4c 92%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 8px 0 rgba(255,93,108,.55)) drop-shadow(0 10px 40px rgba(255,210,63,.3))}
+.mark b{color:var(--rd)}
+.card{background:linear-gradient(165deg,rgba(36,24,78,.95),rgba(15,10,36,.97));border:2px solid rgba(255,210,63,.28);border-radius:20px}
+.chip{background:rgba(24,16,54,.92);border:2px solid rgba(255,210,63,.42)}
+.h3{font-size:68px;font-weight:900;color:#fff8e6;white-space:nowrap;line-height:1.2}
+.h3 em{font-style:normal;color:var(--yl)}
+.row{display:flex;gap:22px;margin-top:44px}
+.px{display:grid;grid-template-columns:repeat(11,14px);gap:3px}
+.px i{width:14px;height:14px;background:transparent}
+.px i.o{background:var(--c,#ffd23f);box-shadow:0 0 10px var(--c,#ffd23f)}
+.inv{display:flex;gap:56px;animation:march 1.2s steps(2) infinite alternate}
+@keyframes march{to{transform:translateX(22px)}}
+
+.trio{display:flex;gap:34px;margin-top:50px;align-items:stretch}
+.pc{width:540px;padding:32px 34px;display:flex;flex-direction:column}
+.ct{font-size:36px;font-weight:900;color:var(--yl);white-space:nowrap;margin-bottom:22px}
+.dg{border-radius:14px;overflow:hidden;border:2px solid rgba(255,210,63,.3);height:250px}
+.bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.bs .badge{font-size:24px;padding:9px 16px}
+.pc ul{list-style:none;display:flex;flex-direction:column;gap:16px}
+.pc li{display:flex;align-items:center;gap:18px;font-size:30px;font-weight:700;color:#fff8e6;white-space:nowrap;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1)}
+.pc li i{width:16px;height:16px;flex:none;background:var(--mt);box-shadow:0 0 12px var(--mt)}
+.bn{margin-top:auto;padding-top:22px;font-size:26px;font-weight:700;color:var(--mt);white-space:nowrap}
+.lr{display:flex;align-items:center;gap:20px;padding:15px 22px;border-radius:12px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);margin-bottom:14px}
+.lr b{width:44px;height:44px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font-size:26px;color:#120a2a;background:var(--yl)}
+.lr span{font-size:30px;font-weight:700;color:#fff8e6;white-space:nowrap}
+.lr em{margin-left:auto;font-style:normal;font-family:"DejaVu Sans Mono",monospace;font-size:30px;font-weight:700;color:var(--yl)}
+
+
+/* ▲▲ 本景專屬 CSS ▲▲ */
+</style></head>
+<body>
+<div class="bg"></div><div class="aur a"></div><div class="aur b"></div><div class="grid"></div>
+<!-- 粒子層：開場/結尾景保留，功能景可刪 -->
+<div class="stage" style="z-index:2;--dur:6.5s">
+<!-- ▼▼ 本景內容 ▼▼ -->
+
+ <div class="h3 in" style="--d:.1s;font-size:68px">不只小遊戲，還有<em>完整 RPG</em></div>
+ <div class="trio">
+  <div class="pc card in" style="--d:.45s"><div class="ct">🗝️ 第一人稱迷宮</div><div class="dg"><svg width="472" height="250" viewBox="0 0 472 250" xmlns="http://www.w3.org/2000/svg">
+<rect width="472" height="250" fill="#0a0618"/>
+<polygon points="0,0 472,0 316,84 156,84" fill="#1b1340"/><polygon points="0,250 472,250 316,166 156,166" fill="#2a1d14"/>
+<polygon points="0,0 156,84 156,166 0,250" fill="#3a2a6e"/><polygon points="472,0 316,84 316,166 472,250" fill="#33245f"/>
+<rect x="156" y="84" width="160" height="82" fill="#150e30"/>
+<g stroke="#ffd23f" stroke-opacity=".55" stroke-width="2" fill="none">
+<polygon points="0,0 472,0 472,250 0,250"/><polygon points="78,42 394,42 394,208 78,208"/><polygon points="156,84 316,84 316,166 156,166"/>
+<line x1="0" y1="0" x2="156" y2="84"/><line x1="472" y1="0" x2="316" y2="84"/><line x1="0" y1="250" x2="156" y2="166"/><line x1="472" y1="250" x2="316" y2="166"/></g>
+<rect x="212" y="104" width="48" height="62" rx="24" fill="#ff5d6c" opacity=".9"><animate attributeName="opacity" values=".55;1;.55" dur="1.6s" repeatCount="indefinite"/></rect>
+<circle cx="226" cy="126" r="5" fill="#fff"/><circle cx="246" cy="126" r="5" fill="#fff"/></svg></div><div class="bs" style="margin-top:auto;padding-top:22px"><span class="badge">回合戰鬥</span><span class="badge">任務對話樹</span><span class="badge">自動地圖</span></div></div>
+  <div class="pc card in" style="--d:.8s"><div class="ct">📜 資料驅動內容</div><ul><li class="in" style="--d:1.50s"><i></i>職業與種族</li><li class="in" style="--d:1.70s"><i></i>法術與道具</li><li class="in" style="--d:1.90s"><i></i>怪物與地圖</li><li class="in" style="--d:2.10s"><i></i>NPC 與任務</li></ul><div class="bn in" style="--d:2.6s">▶ 加內容只改資料表</div></div>
+  <div class="pc card in" style="--d:1.15s"><div class="ct">🏆 排行榜 Top 10</div><div class="lr in" style="--d:2.00s"><b>1</b><span>玩家 A</span><em>2,048</em></div><div class="lr in" style="--d:2.20s"><b>2</b><span>玩家 B</span><em>1,280</em></div><div class="lr in" style="--d:2.40s"><b>3</b><span>玩家 C</span><em>960</em></div><div class="bs" style="margin-top:auto;padding-top:10px"><span class="badge g">中英雙語</span><span class="badge g">合成音效</span><span class="badge g">存檔讀檔</span></div></div>
+ </div>
+<!-- ▲▲ 本景內容 ▲▲ -->
+</div>
+<div class="mark">DOF Lab<b>.</b> · doflab.cc</div>
+<div class="scan"></div>
+<div class="vig" style="z-index:3"></div>
+</body></html>

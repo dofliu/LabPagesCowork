@@ -1,7 +1,30 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-10",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "arcadehub",
+      "title": "ArcadeHub AI 遊戲廳",
+      "tagline": "21 款網頁小遊戲，AI 講評分數",
+      "category": "other",
+      "date": "2026-12-10",
+      "video": "assets/showcase/arcadehub.mp4",
+      "cover": "assets/showcase/arcadehub.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/ArcadeHub",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Gemini API"
+      ],
+      "repo": "dofliu/ArcadeHub",
+      "duration": 30.1,
+      "title_en": "ArcadeHub AI Game Arcade",
+      "tagline_en": "21 web mini-games with AI commentary on your score",
+      "video_en": "assets/showcase/arcadehub.en.mp4",
+      "cover_en": "assets/showcase/arcadehub.en.jpg"
+    },
     {
       "id": "zimageui",
       "title": "Z-Image AI 繪圖工作站",
