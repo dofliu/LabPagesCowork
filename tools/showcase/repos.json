@@ -4,7 +4,7 @@
       "full_name": "dofliu/windfarmTaiwan",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-10T20:31:34Z"
+      "pushed_at": "2026-12-13T20:31:15Z"
     },
     {
       "full_name": "dofliu/controlBoardTwin",
@@ -16,7 +16,7 @@
       "full_name": "dofliu/taiwanPowerWatch",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-10T05:55:23Z"
+      "pushed_at": "2026-12-13T20:28:42Z"
     },
     {
       "full_name": "dofliu/windMindOM",
@@ -28,25 +28,25 @@
       "full_name": "dofliu/renewable-energy-animations",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-04T01:10:46Z"
+      "pushed_at": "2026-12-11T01:12:13Z"
     },
     {
       "full_name": "dofliu/LabPagesCowork",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-11-29T21:03:28Z"
+      "pushed_at": "2026-12-10T21:05:01Z"
     },
     {
       "full_name": "dofliu/AnyDocument",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-10T01:26:12Z"
+      "pushed_at": "2026-12-11T01:19:27Z"
     },
     {
       "full_name": "dofliu/PLC_ST_Auto",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-10T18:07:26Z"
+      "pushed_at": "2026-12-13T14:48:17Z"
     },
     {
       "full_name": "dofliu/windAI-Lab",
@@ -58,7 +58,7 @@
       "full_name": "dofliu/ai-stock-prediction",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-10T16:21:00Z"
+      "pushed_at": "2026-12-12T02:11:38Z"
     },
     {
       "full_name": "dofliu/bladeDesignNumericalTools",
@@ -76,13 +76,13 @@
       "full_name": "dofliu/dofLab-courses",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-09T02:44:32Z"
+      "pushed_at": "2026-12-13T19:44:57Z"
     },
     {
       "full_name": "dofliu/ragTutor",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-06T00:42:31Z"
+      "pushed_at": "2026-12-13T00:48:16Z"
     },
     {
       "full_name": "dofliu/activityTracker",
@@ -290,5 +290,5 @@
     }
   ],
   "updated": "2026-10-26",
-  "refreshed": "2026-12-10T20:40:06Z"
+  "refreshed": "2026-12-13T20:39:51Z"
 }
