@@ -1,7 +1,31 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "digiwindfarm",
+      "title": "風場數位孿生平台",
+      "tagline": "物理模擬風場，注入故障、串流SCADA",
+      "category": "wind_energy",
+      "date": "2026-12-14",
+      "video": "assets/showcase/digiwindfarm.mp4",
+      "cover": "assets/showcase/digiwindfarm.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/digiWindFarm",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "React",
+        "Modbus TCP",
+        "SQLite"
+      ],
+      "repo": "dofliu/digiWindFarm",
+      "duration": 30.1,
+      "title_en": "digiWindFarm Wind Farm Digital Twin",
+      "tagline_en": "Physics-based wind farm sim with faults & SCADA streams",
+      "video_en": "assets/showcase/digiwindfarm.en.mp4",
+      "cover_en": "assets/showcase/digiwindfarm.en.jpg"
+    },
     {
       "id": "quantized-rag-evaluator",
       "title": "極限量化 RAG 評測儀",
