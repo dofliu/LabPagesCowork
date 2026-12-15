@@ -1,7 +1,31 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "aiemailassistant",
+      "title": "隨行 AI 秘書",
+      "tagline": "多帳號郵件摘要、回覆與今日簡報",
+      "category": "personal_tools",
+      "date": "2026-12-15",
+      "video": "assets/showcase/aiemailassistant.mp4",
+      "cover": "assets/showcase/aiemailassistant.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/aiEmailAssistant",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Gemini API",
+        "Gmail API",
+        "Supabase"
+      ],
+      "repo": "dofliu/aiEmailAssistant",
+      "duration": 30.1,
+      "title_en": "AI Personal Secretary",
+      "tagline_en": "Multi-account email summaries, replies & daily briefing",
+      "video_en": "assets/showcase/aiemailassistant.en.mp4",
+      "cover_en": "assets/showcase/aiemailassistant.en.jpg"
+    },
     {
       "id": "digiwindfarm",
       "title": "風場數位孿生平台",
