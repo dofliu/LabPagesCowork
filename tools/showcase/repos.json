@@ -4,7 +4,7 @@
       "full_name": "dofliu/windfarmTaiwan",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-15T20:30:59Z"
+      "pushed_at": "2026-12-16T20:30:51Z"
     },
     {
       "full_name": "dofliu/controlBoardTwin",
@@ -16,7 +16,7 @@
       "full_name": "dofliu/taiwanPowerWatch",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-15T20:30:41Z"
+      "pushed_at": "2026-12-16T20:39:27Z"
     },
     {
       "full_name": "dofliu/windMindOM",
@@ -34,19 +34,19 @@
       "full_name": "dofliu/LabPagesCowork",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-14T21:05:36Z"
+      "pushed_at": "2026-12-15T21:03:26Z"
     },
     {
       "full_name": "dofliu/AnyDocument",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-15T12:31:28Z"
+      "pushed_at": "2026-12-16T01:21:05Z"
     },
     {
       "full_name": "dofliu/PLC_ST_Auto",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-15T13:55:28Z"
+      "pushed_at": "2026-12-16T14:43:45Z"
     },
     {
       "full_name": "dofliu/windAI-Lab",
@@ -58,13 +58,13 @@
       "full_name": "dofliu/ai-stock-prediction",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-15T02:11:35Z"
+      "pushed_at": "2026-12-16T02:08:48Z"
     },
     {
       "full_name": "dofliu/bladeDesignNumericalTools",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-11-09T06:28:17Z"
+      "pushed_at": "2026-12-16T19:29:58Z"
     },
     {
       "full_name": "dofliu/cleanyourtv",
@@ -76,7 +76,7 @@
       "full_name": "dofliu/dofLab-courses",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-13T19:44:57Z"
+      "pushed_at": "2026-12-16T02:44:36Z"
     },
     {
       "full_name": "dofliu/ragTutor",
@@ -290,5 +290,5 @@
     }
   ],
   "updated": "2026-10-26",
-  "refreshed": "2026-12-15T20:39:50Z"
+  "refreshed": "2026-12-16T20:40:13Z"
 }
