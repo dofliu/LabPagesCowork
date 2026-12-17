@@ -1,7 +1,30 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "pendulumpidsimu",
+      "title": "倒單擺 PID 模擬器",
+      "tagline": "調參數看響應，動手學自動控制",
+      "category": "edtech",
+      "date": "2026-12-17",
+      "video": "assets/showcase/pendulumpidsimu.mp4",
+      "cover": "assets/showcase/pendulumpidsimu.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/PendulumPIDSimu",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Recharts",
+        "Vite"
+      ],
+      "repo": "dofliu/PendulumPIDSimu",
+      "duration": 30.1,
+      "title_en": "Inverted Pendulum PID Simulator",
+      "tagline_en": "Tune gains, watch the response, learn control by doing",
+      "video_en": "assets/showcase/pendulumpidsimu.en.mp4",
+      "cover_en": "assets/showcase/pendulumpidsimu.en.jpg"
+    },
     {
       "id": "mypicasa",
       "title": "MediaToolkit 工具箱",
