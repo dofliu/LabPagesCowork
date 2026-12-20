@@ -4,7 +4,7 @@
       "full_name": "dofliu/windfarmTaiwan",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-17T20:31:04Z"
+      "pushed_at": "2026-12-20T20:30:53Z"
     },
     {
       "full_name": "dofliu/controlBoardTwin",
@@ -16,37 +16,37 @@
       "full_name": "dofliu/taiwanPowerWatch",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-17T20:39:36Z"
+      "pushed_at": "2026-12-20T20:29:12Z"
     },
     {
       "full_name": "dofliu/windMindOM",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-14T01:37:59Z"
+      "pushed_at": "2026-12-20T14:08:45Z"
     },
     {
       "full_name": "dofliu/renewable-energy-animations",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-11T01:12:13Z"
+      "pushed_at": "2026-12-18T01:13:36Z"
     },
     {
       "full_name": "dofliu/LabPagesCowork",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-16T21:03:10Z"
+      "pushed_at": "2026-12-17T21:01:47Z"
     },
     {
       "full_name": "dofliu/AnyDocument",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-17T17:25:43Z"
+      "pushed_at": "2026-12-20T01:23:28Z"
     },
     {
       "full_name": "dofliu/PLC_ST_Auto",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-17T17:33:42Z"
+      "pushed_at": "2026-12-19T21:34:08Z"
     },
     {
       "full_name": "dofliu/windAI-Lab",
@@ -58,7 +58,7 @@
       "full_name": "dofliu/ai-stock-prediction",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-17T02:09:48Z"
+      "pushed_at": "2026-12-19T02:07:46Z"
     },
     {
       "full_name": "dofliu/bladeDesignNumericalTools",
@@ -76,13 +76,13 @@
       "full_name": "dofliu/dofLab-courses",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-16T02:44:36Z"
+      "pushed_at": "2026-12-20T19:47:14Z"
     },
     {
       "full_name": "dofliu/ragTutor",
       "visibility": "public",
       "fork": false,
-      "pushed_at": "2026-12-13T00:48:16Z"
+      "pushed_at": "2026-12-20T01:00:32Z"
     },
     {
       "full_name": "dofliu/activityTracker",
@@ -290,5 +290,5 @@
     }
   ],
   "updated": "2026-10-26",
-  "refreshed": "2026-12-17T20:39:48Z"
+  "refreshed": "2026-12-20T20:40:04Z"
 }
