@@ -1,7 +1,31 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "rag-chunk",
+      "title": "RAG 切片實驗室",
+      "tagline": "比切法、模型與取段數，自動排名",
+      "category": "rag_knowledge",
+      "date": "2026-12-22",
+      "video": "assets/showcase/rag-chunk.mp4",
+      "cover": "assets/showcase/rag-chunk.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/RAG_Chunk",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Gemini API",
+        "OpenAI Embeddings"
+      ],
+      "repo": "dofliu/RAG_Chunk",
+      "duration": 30.1,
+      "title_en": "RAG Chunking Lab",
+      "tagline_en": "Compare chunking, embeddings and K, ranked automatically",
+      "video_en": "assets/showcase/rag-chunk.en.mp4",
+      "cover_en": "assets/showcase/rag-chunk.en.jpg"
+    },
     {
       "id": "transgemma",
       "title": "TranslateGemma",
