@@ -287,8 +287,62 @@
       "visibility": "public",
       "fork": true,
       "pushed_at": "2025-05-15T00:11:07Z"
+    },
+    {
+      "full_name": "dofliu/6axisRobot",
+      "visibility": "public",
+      "fork": false,
+      "pushed_at": ""
+    },
+    {
+      "full_name": "dofliu/PLC_Virtual_Factory",
+      "visibility": "public",
+      "fork": false,
+      "pushed_at": ""
+    },
+    {
+      "full_name": "dofliu/agent-office",
+      "visibility": "public",
+      "fork": false,
+      "pushed_at": ""
+    },
+    {
+      "full_name": "dofliu/mcp-agent-workflow-demo",
+      "visibility": "public",
+      "fork": false,
+      "pushed_at": ""
+    },
+    {
+      "full_name": "dofliu/scada-anomaly-demo",
+      "visibility": "public",
+      "fork": false,
+      "pushed_at": ""
+    },
+    {
+      "full_name": "dofliu/industrial-rag-demo",
+      "visibility": "public",
+      "fork": false,
+      "pushed_at": ""
+    },
+    {
+      "full_name": "dofliu/smartfactory",
+      "visibility": "public",
+      "fork": false,
+      "pushed_at": ""
+    },
+    {
+      "full_name": "dofliu/indoor-scenes",
+      "visibility": "public",
+      "fork": false,
+      "pushed_at": ""
+    },
+    {
+      "full_name": "dofliu/windCity",
+      "visibility": "public",
+      "fork": false,
+      "pushed_at": ""
     }
   ],
-  "updated": "2026-10-26",
+  "updated": "2026-12-23",
   "refreshed": "2026-12-21T20:39:56Z"
 }

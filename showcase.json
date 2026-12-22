@@ -1,7 +1,30 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "6axisrobot",
+      "title": "六軸機械手臂模擬平台",
+      "tagline": "十二種工廠製程，一句話就能下指令",
+      "category": "industrial_ai",
+      "date": "2026-12-23",
+      "video": "assets/showcase/6axisrobot.mp4",
+      "cover": "assets/showcase/6axisrobot.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/6axisRobot",
+      "tech": [
+        "Python",
+        "PyBullet",
+        "MuJoCo",
+        "Stable-Baselines3"
+      ],
+      "repo": "dofliu/6axisRobot",
+      "duration": 30.1,
+      "title_en": "Six-Axis Robot Arm Simulator",
+      "tagline_en": "Twelve factory processes, driven by one-sentence orders",
+      "video_en": "assets/showcase/6axisrobot.en.mp4",
+      "cover_en": "assets/showcase/6axisrobot.en.jpg"
+    },
     {
       "id": "rag-chunk",
       "title": "RAG 切片實驗室",
