@@ -1,7 +1,31 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "plc-virtual-factory",
+      "title": "PLC 虛擬工廠",
+      "tagline": "PLC 程式先在 3D 產線試車",
+      "category": "industrial_ai",
+      "date": "2026-12-25",
+      "video": "assets/showcase/plc-virtual-factory.mp4",
+      "cover": "assets/showcase/plc-virtual-factory.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/PLC_Virtual_Factory",
+      "tech": [
+        "Python",
+        "Three.js",
+        "React",
+        "IEC 61131-3 ST",
+        "Modbus TCP"
+      ],
+      "repo": "dofliu/PLC_Virtual_Factory",
+      "duration": 30.1,
+      "title_en": "PLC Virtual Factory",
+      "tagline_en": "Commission PLC programs on a 3D line first",
+      "video_en": "assets/showcase/plc-virtual-factory.en.mp4",
+      "cover_en": "assets/showcase/plc-virtual-factory.en.jpg"
+    },
     {
       "id": "6axisrobot",
       "title": "六軸機械手臂模擬平台",

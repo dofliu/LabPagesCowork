@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>規格把關</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#e4e8ec}
+:root{--ink:#16202e;--navy:#1c2a3d;--blue:#1d56ad;--yel:#f3c21b;--grn:#0c8a58;--line:#b7c0ca}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);position:relative}
+/* 廠房地坪灰、地面警示黃、導通綠：取自 3D 試車畫面 */
+.bg{position:absolute;inset:0;background:linear-gradient(180deg,#dde4ed 0%,#e6e9ec 42%,#e2e5e8 100%)}
+.hz{position:absolute;left:0;right:0;bottom:0;height:18px;z-index:4;background:repeating-linear-gradient(-45deg,var(--yel) 0 28px,#23272e 28px 56px)}
+.mark{position:absolute;left:100px;bottom:40px;z-index:4;font-size:26px;font-weight:700;color:#46535f}.mark b{color:#b07f00}
+.stage{position:absolute;inset:0;z-index:2;animation:cam var(--dur) ease-in-out both}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.02)}}
+.abs{position:absolute}.nw{white-space:nowrap}
+.kicker{font-size:30px;font-weight:700;color:var(--blue);white-space:nowrap}
+.h1{font-weight:900;line-height:1.18}.h1 i{font-style:normal;color:var(--grn)}
+.sub{font-size:38px;line-height:1.55;color:#33414f}
+.panel{background:#fff;border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.panel canvas,.hero canvas{display:block;width:100%;height:100%;object-fit:cover}
+.new{display:inline-block;background:var(--yel);color:var(--ink);font-size:32px;font-weight:900;padding:10px 24px;border-radius:6px;white-space:nowrap}
+.chip{display:inline-block;background:var(--navy);color:#fff;font-weight:700;border-radius:6px;white-space:nowrap}
+.in{opacity:0;animation:rise .8s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .55s cubic-bezier(.2,1,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+/* ▼▼ 本景專屬 CSS ▼▼ */
+.tb{left:110px;top:270px;width:900px;height:646px}.r{display:grid;grid-template-columns:390px 210px 1fr;align-items:center;height:134px;padding:0 36px;border-bottom:2px solid #dde2e7;font-size:36px;font-weight:700;white-space:nowrap}
+.r:last-child{border:0}.r.hd{height:106px;background:var(--navy);color:#fff;font-size:30px}.r b{font-size:42px}.r em{font-style:normal;color:var(--grn)}
+.tbd{background:#fff3c4}.tbd b,.tbd em{color:#9a5b00}
+.line{left:1152px;top:300px;width:6px;height:560px;background:var(--grn);transform-origin:top;animation:gr 2.4s 1.8s linear both}@keyframes gr{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.step{width:720px;height:140px;padding-left:76px}.step:before{content:"";position:absolute;left:8px;top:14px;width:34px;height:34px;border-radius:50%;background:#fff;border:8px solid var(--grn)}
+.step b{display:block;font-size:46px;line-height:1.3}.step span{display:block;font-size:32px;color:#3b4855;margin-top:4px;white-space:nowrap}
+/* ▲▲ 本景專屬 CSS ▲▲ */
+</style></head>
+<body>
+<div class="bg"></div>
+<div class="stage" style="--dur:6.5s">
+<!-- ▼▼ 本景內容 ▼▼ -->
+<div class="abs h1 nw in" style="left:110px;top:70px;font-size:70px;--d:.1s">沒說清楚的數值，<i>不准亂猜</i></div>
+<div class="abs kicker in" style="left:110px;top:176px;font-size:34px;--d:.3s">每個設定值都要標明來源</div>
+<div class="abs panel tb pop" style="--d:.45s"><div class="r hd"><span>設定項目</span><span>數值</span><span>來源</span></div><div class="r in" style="--d:0.80s"><span>最低允許水壓</span><b>2.5 bar</b><em>業主提供</em></div><div class="r in" style="--d:1.08s"><span>換向前停頓</span><b>1.5 秒</b><em>業主提供</em></div><div class="r in" style="--d:1.36s"><span>洗劑低液位</span><b>20 %</b><em>業主提供</em></div><div class="r in tbd" style="--d:1.64s"><span>單趟設計時間</span><b>TBD</b><em>待確認</em></div></div>
+<div class="abs line"></div><div class="abs step in" style="left:1130px;top:270px;--d:1.70s"><b>規格草稿</b><span>AI 拆解需求，列出問題</span></div><div class="abs step in" style="left:1130px;top:438px;--d:2.30s"><b>人工簽核</b><span>改一個值，簽核就失效</span></div><div class="abs step in" style="left:1130px;top:606px;--d:2.90s"><b>產生程式</b><span>對照規格，檢查接點極性</span></div><div class="abs step in" style="left:1130px;top:774px;--d:3.50s"><b>3D 試車</b><span>照同一份規格建機台</span></div>
+<!-- ▲▲ 本景內容 ▲▲ -->
+</div>
+<div class="mark">DOF Lab<b>.</b> · doflab.cc</div><div class="hz"></div>
+<script>
+for(const c of document.querySelectorAll('canvas[data-src]')){const im=new Image(),d=c.dataset,g=c.getContext('2d'),C=+(d.cols||9),R=8;
+ im.onload=()=>{const w=im.width/C,h=im.height/R;c.width=w;c.height=h;
+  const f=()=>{const n=Math.max(0,Math.min(C*R-1,Math.floor((performance.now()/1000-(+d.t0||0))*(+d.fps||13))));
+   g.drawImage(im,(n%C)*w,Math.floor(n/C)*h,w,h,0,0,w,h);requestAnimationFrame(f)};f()};
+ im.src=d.src}
+</script>
+</body></html>

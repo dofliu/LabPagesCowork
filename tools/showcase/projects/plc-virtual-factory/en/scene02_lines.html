@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AI-built lines</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#e4e8ec}
+:root{--ink:#16202e;--navy:#1c2a3d;--blue:#1d56ad;--yel:#f3c21b;--grn:#0c8a58;--line:#b7c0ca}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);position:relative}
+/* 廠房地坪灰、地面警示黃、導通綠：取自 3D 試車畫面 */
+.bg{position:absolute;inset:0;background:linear-gradient(180deg,#dde4ed 0%,#e6e9ec 42%,#e2e5e8 100%)}
+.hz{position:absolute;left:0;right:0;bottom:0;height:18px;z-index:4;background:repeating-linear-gradient(-45deg,var(--yel) 0 28px,#23272e 28px 56px)}
+.mark{position:absolute;left:100px;bottom:40px;z-index:4;font-size:26px;font-weight:700;color:#46535f}.mark b{color:#b07f00}
+.stage{position:absolute;inset:0;z-index:2;animation:cam var(--dur) ease-in-out both}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.02)}}
+.abs{position:absolute}.nw{white-space:nowrap}
+.kicker{font-size:30px;font-weight:700;color:var(--blue);white-space:nowrap}
+.h1{font-weight:900;line-height:1.18}.h1 i{font-style:normal;color:var(--grn)}
+.sub{font-size:38px;line-height:1.55;color:#33414f}
+.panel{background:#fff;border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.panel canvas,.hero canvas{display:block;width:100%;height:100%;object-fit:cover}
+.new{display:inline-block;background:var(--yel);color:var(--ink);font-size:32px;font-weight:900;padding:10px 24px;border-radius:6px;white-space:nowrap}
+.chip{display:inline-block;background:var(--navy);color:#fff;font-weight:700;border-radius:6px;white-space:nowrap}
+.in{opacity:0;animation:rise .8s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .55s cubic-bezier(.2,1,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+/* ▼▼ 本景專屬 CSS ▼▼ */
+.tl{width:500px;height:352px}.cap{position:absolute;left:0;bottom:0;padding:8px 20px;background:var(--navy);color:#fff;font-size:30px;font-weight:700;border-radius:0 6px 0 0;white-space:nowrap}
+/* ▲▲ 本景專屬 CSS ▲▲ */
+</style></head>
+<body>
+<div class="bg"></div>
+<div class="stage" style="--dur:6.5s">
+<!-- ▼▼ 本景內容 ▼▼ -->
+<div class="abs h1 nw in" style="left:190px;top:54px;font-size:64px;--d:.1s">Describe a machine, <i>get a working line</i></div>
+<div class="abs kicker in" style="left:190px;top:150px;font-size:30px;--d:.3s">AI writes the control code, wiring and 3D cell; it must pass closed-loop tests</div>
+<div class="abs panel tl pop" style="left:190px;top:214px;--d:0.45s"><canvas data-src="../assets/clip_car.webp" data-t0="0.8" data-fps="20" data-cols="13"></canvas><div class="cap">Gantry car wash</div></div>
+<div class="abs panel tl pop" style="left:710px;top:214px;--d:0.58s"><canvas data-src="../assets/clip_geo.webp" data-t0="0.8" data-fps="13" data-cols="9"></canvas><div class="cap">Geothermal plant</div></div>
+<div class="abs panel tl pop" style="left:1230px;top:214px;--d:0.71s"><canvas data-src="../assets/clip_water.webp" data-t0="0.8" data-fps="13" data-cols="9"></canvas><div class="cap">Water treatment</div></div>
+<div class="abs panel tl pop" style="left:190px;top:586px;--d:0.84s"><canvas data-src="../assets/clip_seal.webp" data-t0="0.8" data-fps="13" data-cols="9"></canvas><div class="cap">Labelling & reject</div></div>
+<div class="abs panel tl pop" style="left:710px;top:586px;--d:0.97s"><canvas data-src="../assets/clip_press.webp" data-t0="0.8" data-fps="13" data-cols="9"></canvas><div class="cap">Dual hot press</div></div>
+<div class="abs panel tl pop" style="left:1230px;top:586px;--d:1.10s"><canvas data-src="../assets/clip_drill.webp" data-t0="0.8" data-fps="13" data-cols="9"></canvas><div class="cap">Rotary drilling</div></div>
+
+<!-- ▲▲ 本景內容 ▲▲ -->
+</div>
+<div class="mark">DOF Lab<b>.</b> · doflab.cc</div><div class="hz"></div>
+<script>
+for(const c of document.querySelectorAll('canvas[data-src]')){const im=new Image(),d=c.dataset,g=c.getContext('2d'),C=+(d.cols||9),R=8;
+ im.onload=()=>{const w=im.width/C,h=im.height/R;c.width=w;c.height=h;
+  const f=()=>{const n=Math.max(0,Math.min(C*R-1,Math.floor((performance.now()/1000-(+d.t0||0))*(+d.fps||13))));
+   g.drawImage(im,(n%C)*w,Math.floor(n/C)*h,w,h,0,0,w,h);requestAnimationFrame(f)};f()};
+ im.src=d.src}
+</script>
+</body></html>

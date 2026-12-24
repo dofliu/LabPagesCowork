@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>結尾</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#e4e8ec}
+:root{--ink:#16202e;--navy:#1c2a3d;--blue:#1d56ad;--yel:#f3c21b;--grn:#0c8a58;--line:#b7c0ca}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);position:relative}
+/* 廠房地坪灰、地面警示黃、導通綠：取自 3D 試車畫面 */
+.bg{position:absolute;inset:0;background:linear-gradient(180deg,#dde4ed 0%,#e6e9ec 42%,#e2e5e8 100%)}
+.hz{position:absolute;left:0;right:0;bottom:0;height:18px;z-index:4;background:repeating-linear-gradient(-45deg,var(--yel) 0 28px,#23272e 28px 56px)}
+.mark{position:absolute;left:100px;bottom:40px;z-index:4;font-size:26px;font-weight:700;color:#46535f}.mark b{color:#b07f00}
+.stage{position:absolute;inset:0;z-index:2;animation:cam var(--dur) ease-in-out both}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.02)}}
+.abs{position:absolute}.nw{white-space:nowrap}
+.kicker{font-size:30px;font-weight:700;color:var(--blue);white-space:nowrap}
+.h1{font-weight:900;line-height:1.18}.h1 i{font-style:normal;color:var(--grn)}
+.sub{font-size:38px;line-height:1.55;color:#33414f}
+.panel{background:#fff;border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.panel canvas,.hero canvas{display:block;width:100%;height:100%;object-fit:cover}
+.new{display:inline-block;background:var(--yel);color:var(--ink);font-size:32px;font-weight:900;padding:10px 24px;border-radius:6px;white-space:nowrap}
+.chip{display:inline-block;background:var(--navy);color:#fff;font-weight:700;border-radius:6px;white-space:nowrap}
+.in{opacity:0;animation:rise .8s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .55s cubic-bezier(.2,1,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+/* ▼▼ 本景專屬 CSS ▼▼ */
+.hero{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+/* ▲▲ 本景專屬 CSS ▲▲ */
+</style></head>
+<body>
+<div class="bg"></div>
+<div class="stage" style="--dur:6s">
+<!-- ▼▼ 本景內容 ▼▼ -->
+<div class="abs hero in" style="left:800px;top:70px;width:1120px;height:963px;--d:.1s"><canvas data-src="assets/clip_geo2.webp" data-t0="0.3" data-fps="13" data-cols="9"></canvas></div>
+<div class="abs" style="left:100px;top:200px">
+ <div class="h1 in" style="--d:.25s;font-size:104px">先在這裡<br><i>把程式試對</i></div>
+ <div class="sub in nw" style="--d:.7s;margin-top:28px;font-size:38px">現場改完再匯回來，逐行比對差異</div>
+ <div style="display:flex;gap:16px;margin-top:40px"><span class="chip pop" style="--d:1.2s;font-size:34px;padding:12px 24px">規格簽核</span><span class="chip pop" style="--d:1.4s;font-size:34px;padding:12px 24px">AI 建產線</span><span class="chip pop" style="--d:1.6s;font-size:34px;padding:12px 24px">即時階梯圖</span></div>
+ <div class="in nw" style="--d:1.9s;margin-top:52px;font-size:36px;font-weight:900;color:var(--blue)">github.com/dofliu/PLC_Virtual_Factory</div>
+ <div class="in" style="--d:2.3s;margin-top:20px;font-size:32px;font-weight:700;line-height:1.5">國立勤益科技大學 智慧自動化工程系</div>
+</div>
+<!-- ▲▲ 本景內容 ▲▲ -->
+</div>
+<div class="mark">DOF Lab<b>.</b> · doflab.cc</div><div class="hz"></div>
+<script>
+for(const c of document.querySelectorAll('canvas[data-src]')){const im=new Image(),d=c.dataset,g=c.getContext('2d'),C=+(d.cols||9),R=8;
+ im.onload=()=>{const w=im.width/C,h=im.height/R;c.width=w;c.height=h;
+  const f=()=>{const n=Math.max(0,Math.min(C*R-1,Math.floor((performance.now()/1000-(+d.t0||0))*(+d.fps||13))));
+   g.drawImage(im,(n%C)*w,Math.floor(n/C)*h,w,h,0,0,w,h);requestAnimationFrame(f)};f()};
+ im.src=d.src}
+</script>
+</body></html>
