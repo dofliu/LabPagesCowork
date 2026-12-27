@@ -1,7 +1,31 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "agent-office",
+      "title": "Agent Office 看板",
+      "tagline": "讓分散的 AI 代理人像團隊一樣工作",
+      "category": "personal_tools",
+      "date": "2026-12-28",
+      "video": "assets/showcase/agent-office.mp4",
+      "cover": "assets/showcase/agent-office.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/agent-office",
+      "tech": [
+        "Claude Skills",
+        "Google Drive",
+        "Apps Script",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "repo": "dofliu/agent-office",
+      "duration": 30.1,
+      "title_en": "Agent Office",
+      "tagline_en": "One board where scattered AI agents work as a team",
+      "video_en": "assets/showcase/agent-office.en.mp4",
+      "cover_en": "assets/showcase/agent-office.en.jpg"
+    },
     {
       "id": "plc-virtual-factory",
       "title": "PLC 虛擬工廠",

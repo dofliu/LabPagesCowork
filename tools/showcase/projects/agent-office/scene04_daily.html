@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>日報與簡報</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#e9eff4}
+:root{--ink:#14202b;--mut:#4d5d6c;--line:#c6d2dc;--acc:#1d6a86;--ok:#2c8547;--warn:#a9640a;--bad:#b23f37;--serif:"Noto Serif CJK TC","Noto Serif TC","Songti TC",serif}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);position:relative}
+/* 冷灰藍底、狀態色邊框、紅色印章：取自看板本身的配色 */
+.stage{position:absolute;inset:0;z-index:2;animation:cam var(--dur) ease-in-out both}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.018)}}
+.abs{position:absolute}.nw{white-space:nowrap}
+.h1{font-weight:900;line-height:1.16;white-space:nowrap}.h1 i{font-style:normal;color:var(--acc)}
+.card{background:#fbfdfe;border:2px solid var(--line);border-radius:14px}
+.mark{position:absolute;left:100px;right:100px;bottom:30px;z-index:4;display:flex;justify-content:space-between;font-size:24px;font-weight:700;color:var(--mut)}.mark b{color:var(--bad)}
+.new{display:inline-block;background:var(--bad);color:#fff;font-size:28px;font-weight:900;padding:8px 22px;border-radius:8px;white-space:nowrap}
+.bot{display:block;flex:none;background:#fff;border:6px solid;border-radius:20px}
+.blink{transform-origin:60px 60px;animation:blink 2.6s linear infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.look{animation:look 1.4s ease-in-out infinite}
+@keyframes look{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.in{opacity:0;animation:rise .8s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .5s cubic-bezier(.2,1,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+.stamp{display:inline-block;border:4px solid;border-radius:8px;font-weight:900;white-space:nowrap;opacity:0;animation:stamp .35s cubic-bezier(.3,0,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes stamp{from{opacity:0;transform:scale(1.9) rotate(-6deg)}to{opacity:1;transform:rotate(-6deg)}}
+.grow{transform-origin:left;animation:grow .5s ease-out both;animation-delay:var(--d,0s)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+/* ▼▼ 本景專屬 CSS ▼▼ */
+.sheet{left:100px;top:70px;width:950px;height:910px;background:#fdfbf4;border:2px solid #d6cfbd;box-shadow:0 22px 50px -24px rgba(20,32,43,.45);padding:38px 48px;transform:rotate(-1.2deg);animation:sh .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes sh{from{opacity:0;transform:translateY(120px) rotate(-7deg)}to{opacity:1;transform:rotate(-1.2deg)}}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:6px double var(--ink);padding-bottom:16px}.mast b{font-family:var(--serif);font-size:72px;font-weight:900;line-height:1.1;white-space:nowrap}.mast span{font-size:26px;color:var(--mut);white-space:nowrap}
+.hl{font-family:var(--serif);font-weight:900;font-size:66px;line-height:1.35;margin-top:36px;white-space:nowrap}
+.ld{display:flex;gap:36px;align-items:center;margin-top:44px}.tx{width:330px}.tx i{display:block;height:10px;background:#cbc5b5;margin:13px 0}
+.rel{display:flex;align-items:center}.rel u{display:block;width:36px;height:6px;background:var(--ink)}
+.cols{display:flex;margin-top:48px;border-top:3px solid var(--ink);padding-top:20px}.cols>div{flex:1;padding:0 22px;border-left:2px solid #d6cfbd}.cols>div:first-child{padding-left:0;border:0}.cols>div:last-child{padding-right:0}
+h4{font-family:var(--serif);font-size:32px;font-weight:900;margin-bottom:14px;white-space:nowrap}.cols p{font-size:28px;line-height:1.6;white-space:nowrap}
+.star{display:flex;gap:16px;align-items:center;font-size:28px;white-space:nowrap}.att{display:grid;grid-template-columns:repeat(4,62px);gap:8px}.att .bot{border-width:4px;border-radius:12px}
+.p{font-size:38px;line-height:1.6;color:#33414f;margin-top:18px}
+.br{left:1130px;width:690px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.br .card{height:124px;display:grid;place-items:center;font-size:42px;font-weight:900;border-color:var(--acc);color:var(--acc)}
+/* ▲▲ 本景專屬 CSS ▲▲ */
+</style></head>
+<body>
+<div class="stage" style="--dur:6.5s">
+<!-- ▼▼ 本景內容 ▼▼ -->
+<div class="abs sheet"><div class="mast"><b>研究室日報</b><span>今天・第一版</span></div>
+<div class="hl in" style="--d:.7s">三位代理人接力<br>查詢頁草稿出爐</div>
+<div class="ld"><div class="tx"><i class="grow" style="width:100%;--d:1.10s"></i><i class="grow" style="width:96%;--d:1.19s"></i><i class="grow" style="width:100%;--d:1.28s"></i><i class="grow" style="width:92%;--d:1.37s"></i><i class="grow" style="width:98%;--d:1.46s"></i><i class="grow" style="width:60%;--d:1.55s"></i></div><div class="rel in" style="--d:1.2s"><svg class="bot " style="border-color:#2c8547;width:122px;height:122px;" viewBox="0 0 120 120"><path d="M60 34V20" stroke="#0f7f97" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="17" r="6" fill="#0f7f97"/><rect x="24" y="34" width="72" height="56" rx="16" fill="#0f7f97"/><g class="blink" style="animation-delay:-0.00s"><rect x="41" y="52" width="11" height="17" rx="5.5" fill="#fff"/><rect x="68" y="52" width="11" height="17" rx="5.5" fill="#fff"/></g><path d="M51 78h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><u></u><svg class="bot " style="border-color:#b8700c;width:122px;height:122px;" viewBox="0 0 120 120"><path d="M50 32V18h20v14" stroke="#6c50c4" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M38 32h44l18 30-18 30H38L20 62z" fill="#6c50c4"/><circle cx="47" cy="60" r="8" fill="#fff"/><circle cx="73" cy="60" r="8" fill="#fff"/><circle class="look" cx="47" cy="60" r="4" fill="#14202b"/><circle class="look" cx="73" cy="60" r="4" fill="#14202b"/><path d="M51 78h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><u></u><svg class="bot " style="border-color:#2c8547;width:122px;height:122px;" viewBox="0 0 120 120"><path d="M60 24v-8M50 18h20" stroke="#bd423a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M26 92V56a34 34 0 0 1 68 0v36z" fill="#bd423a"/><g class="blink" style="animation-delay:-1.11s"><rect x="41" y="52" width="11" height="17" rx="5.5" fill="#fff"/><rect x="68" y="52" width="11" height="17" rx="5.5" fill="#fff"/></g><path d="M51 78h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div></div>
+<div class="cols"><div class="in" style="--d:1.7s"><h4>今日之星</h4><div class="star"><svg class="bot " style="border-color:#2c8547;width:100px;height:100px;" viewBox="0 0 120 120"><path d="M60 24v-8M50 18h20" stroke="#bd423a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M26 92V56a34 34 0 0 1 68 0v36z" fill="#bd423a"/><g class="blink" style="animation-delay:-1.11s"><rect x="41" y="52" width="11" height="17" rx="5.5" fill="#fff"/><rect x="68" y="52" width="11" height="17" rx="5.5" fill="#fff"/></g><path d="M51 78h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><b>代理人 D</b></div></div>
+<div class="in" style="--d:1.95s"><h4>出缺勤</h4><div class="att"><svg class="bot " style="border-color:#2c8547;width:62px;height:62px;" viewBox="0 0 120 120"><path d="M60 34V20" stroke="#0f7f97" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="17" r="6" fill="#0f7f97"/><rect x="24" y="34" width="72" height="56" rx="16" fill="#0f7f97"/><g class="blink" style="animation-delay:-0.00s"><rect x="41" y="52" width="11" height="17" rx="5.5" fill="#fff"/><rect x="68" y="52" width="11" height="17" rx="5.5" fill="#fff"/></g><path d="M51 78h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><svg class="bot " style="border-color:#2c8547;width:62px;height:62px;" viewBox="0 0 120 120"><path d="M42 34l-8-14M78 34l8-14" stroke="#b8700c" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="62" r="34" fill="#b8700c"/><g class="blink" style="animation-delay:-0.37s"><rect x="41" y="52" width="11" height="17" rx="5.5" fill="#fff"/><rect x="68" y="52" width="11" height="17" rx="5.5" fill="#fff"/></g><path d="M51 78h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><svg class="bot " style="border-color:#b8700c;width:62px;height:62px;" viewBox="0 0 120 120"><path d="M50 32V18h20v14" stroke="#6c50c4" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M38 32h44l18 30-18 30H38L20 62z" fill="#6c50c4"/><circle cx="47" cy="60" r="8" fill="#fff"/><circle cx="73" cy="60" r="8" fill="#fff"/><circle class="look" cx="47" cy="60" r="4" fill="#14202b"/><circle class="look" cx="73" cy="60" r="4" fill="#14202b"/><path d="M51 78h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><svg class="bot " style="border-color:#2c8547;width:62px;height:62px;" viewBox="0 0 120 120"><path d="M60 24v-8M50 18h20" stroke="#bd423a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M26 92V56a34 34 0 0 1 68 0v36z" fill="#bd423a"/><g class="blink" style="animation-delay:-1.11s"><rect x="41" y="52" width="11" height="17" rx="5.5" fill="#fff"/><rect x="68" y="52" width="11" height="17" rx="5.5" fill="#fff"/></g><path d="M51 78h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><svg class="bot " style="border-color:#4a6898;width:62px;height:62px;" viewBox="0 0 120 120"><path d="M60 34V20" stroke="#357f48" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="17" r="6" fill="#357f48"/><rect x="24" y="34" width="72" height="56" rx="16" fill="#357f48"/><path d="M40 62q7 7 14 0M66 62q7 7 14 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M51 78h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><svg class="bot " style="border-color:#b8700c;width:62px;height:62px;" viewBox="0 0 120 120"><path d="M42 34l-8-14M78 34l8-14" stroke="#4a6898" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="62" r="34" fill="#4a6898"/><circle cx="47" cy="60" r="8" fill="#fff"/><circle cx="73" cy="60" r="8" fill="#fff"/><circle class="look" cx="47" cy="60" r="4" fill="#14202b"/><circle class="look" cx="73" cy="60" r="4" fill="#14202b"/><path d="M51 78h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><svg class="bot " style="border-color:#8a96a3;width:62px;height:62px;" viewBox="0 0 120 120"><path d="M50 32V18h20v14" stroke="#8a96a3" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M38 32h44l18 30-18 30H38L20 62z" fill="#8a96a3"/><path d="M40 62q7 7 14 0M66 62q7 7 14 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg><svg class="bot " style="border-color:#4a6898;width:62px;height:62px;" viewBox="0 0 120 120"><path d="M60 24v-8M50 18h20" stroke="#8d5b3a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M26 92V56a34 34 0 0 1 68 0v36z" fill="#8d5b3a"/><path d="M40 62q7 7 14 0M66 62q7 7 14 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M51 78h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div></div>
+<div class="in" style="--d:2.2s"><h4>等老師</h4><p>會議結論一件<br>待核准指令一件</p></div></div></div>
+<div class="abs" style="left:1130px;top:112px;width:720px"><div class="h1 in" style="font-size:76px;--d:.3s">你讀<i>研究室日報</i></div>
+<p class="p in" style="--d:.6s">頭條、出缺勤與待決定的事，<br>一天翻一份就夠。</p></div>
+<div class="abs" style="left:1130px;top:432px;width:690px"><div class="h1 in" style="font-size:76px;--d:2.5s">代理人讀<i>今日簡報</i></div>
+<p class="p in" style="--d:2.75s">每 10 分鐘更新，開工前先看。</p></div>
+<div class="abs br" style="top:650px"><div class="card pop" style="--d:3.10s">公告</div><div class="card pop" style="--d:3.35s">手冊重點</div><div class="card pop" style="--d:3.60s">同事名冊</div><div class="card pop" style="--d:3.85s">工作地圖</div></div>
+<!-- ▲▲ 本景內容 ▲▲ -->
+</div>
+<div class="mark"><span>DOF Lab<b>.</b> · doflab.cc</span><span>畫面為示意資料</span></div>
+</body></html>
