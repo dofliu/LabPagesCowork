@@ -10,17 +10,17 @@
       "transition": "fade"
     },
     {
-      "file": "scene02_live.html",
+      "file": "scene02_street.html",
       "duration": 6.5,
       "transition": "smoothleft"
     },
     {
-      "file": "scene03_globe.html",
+      "file": "scene03_layers.html",
       "duration": 6.5,
       "transition": "circleopen"
     },
     {
-      "file": "scene04_outputs.html",
+      "file": "scene04_lab.html",
       "duration": 6.5,
       "transition": "fade"
     },

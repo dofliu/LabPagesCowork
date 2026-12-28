@@ -1,9 +1,9 @@
 <!doctype html>
 <!-- doflab.cc 專案動畫 · 場景模板（品牌版：暖墨底 + 燒赭/暖金/深林綠）
      規則：1920×1080 固定；動畫從頁面載入 t=0 起算；禁止外連資源（file:// 離線渲染）。
-     本地圖片放同層 assets/，用相對路徑 <img src="../assets/shot_01.png">。
+     本地圖片放同層 assets/，用相對路徑 <img src="assets/shot_01.png">。
      每景只改 <title>、.stage 的 --dur、以及 <div class="stage"> 內的內容。 -->
-<html lang="en"><head><meta charset="utf-8"><title>Scene04 outputs</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>Scene04 wind lab</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#15110d}
@@ -66,27 +66,36 @@ body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft Jhen
 .in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 .pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 /* ▼▼ 本景專屬 CSS ▼▼ */
+.nw{display:inline-block;padding:8px 22px;border-radius:10px;background:#e2703a;color:#fff;font-size:26px;font-weight:900;letter-spacing:.1em;text-indent:0;margin-right:22px;white-space:nowrap}
 
-.og{display:grid;grid-template-columns:repeat(3,440px);gap:34px;margin-top:50px}
-.oc{height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.ic{font-size:66px}.ot{font-size:44px;font-weight:900}.os{font-size:28px;color:rgba(246,239,227,.7);white-space:nowrap}
-.note{margin-top:44px;display:flex;gap:22px}
+.bg{background:radial-gradient(1100px 800px at 25% 20%,rgba(95,158,134,.34),transparent 65%),linear-gradient(160deg,#12332b,#0b1d1a 70%)}
+.kicker{letter-spacing:.2em;text-indent:0;display:flex;align-items:center;color:#a8e0c9}
+.h1{font-size:84px;margin-top:20px;background:linear-gradient(100deg,#fff 20%,#c9f0dd 60%,#f0d48a 95%);-webkit-background-clip:text;background-clip:text}
+.row{display:flex;gap:44px;margin-top:44px;align-items:stretch}
+.lvs{display:grid;grid-template-columns:repeat(4,252px);gap:22px}
+.lv{position:relative;height:236px;border-radius:22px;padding:22px 16px;text-align:center;background:rgba(18,52,44,.9);border:2px solid rgba(168,224,201,.25)}
+.lv:after{content:"";position:absolute;inset:-2px;border-radius:22px;border:3px solid #f0c45c;background:rgba(240,196,92,.09);opacity:0;animation:lit .4s ease-out var(--t) forwards}
+@keyframes lit{to{opacity:1}}
+.no{font-size:24px;font-weight:700;color:#a8e0c9;letter-spacing:.06em}
+.ic{font-size:64px;line-height:1.35;margin-top:4px}
+.nm{font-size:30px;font-weight:800;white-space:nowrap;margin-top:6px}
+.ok{position:absolute;right:-12px;top:-14px;z-index:2;width:50px;height:50px;line-height:50px;border-radius:50%;background:#f0c45c;color:#16332a;font-size:32px;font-weight:900;opacity:0;animation:pop .5s cubic-bezier(.2,1.4,.35,1) var(--t) both}
+.ct{width:400px;border-radius:14px;background:linear-gradient(160deg,#fffaf0,#f3e6c8);color:#3b2d1a;padding:18px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.ct>div{height:100%;border:3px double #b98a35;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.ct .t{font-size:42px;font-weight:900;line-height:1.3}.ct .s{font-size:28px;color:#7a5f35;font-weight:700}
+.bs{display:flex;gap:20px;margin-top:44px}
+.badge{background:rgba(168,224,201,.12);border-color:rgba(168,224,201,.45);color:#c9f0dd}
 
 /* ▲▲ 本景專屬 CSS ▲▲ */
 </style></head>
 <body>
-<div class="bg"></div><div class="aur a"></div><div class="aur b"></div><div class="grid"></div>
+<div class="bg"></div><div class="grid"></div>
 <div class="stage" style="z-index:2;--dur:6.5s">
-
- <div class="kicker in" style="--d:.1s">ONE SITE · TWO SCALES</div>
- <div class="h1 in" style="--d:.3s;font-size:86px;margin-top:18px">Clear, portable wind power insight</div>
- <div class="og"><div class="oc card pop" style="--d:0.60s"><div class="ic">🏠</div><div class="ot">Home</div><div class="os">Taiwan now × global total</div></div><div class="oc card pop" style="--d:0.78s"><div class="ic">⚡</div><div class="ot">Taiwan Live</div><div class="os">Gauges, farm wall, map</div></div><div class="oc card pop" style="--d:0.96s"><div class="ic">🌏</div><div class="ot">Global Growth</div><div class="os">Guided tour &amp; stories</div></div><div class="oc card pop" style="--d:1.14s"><div class="ic">📚</div><div class="ot">Wind 101</div><div class="os">13 chapters + glossary</div></div><div class="oc card pop" style="--d:1.32s"><div class="ic">🧭</div><div class="ot">Explorer</div><div class="os">A journey for young learners</div></div><div class="oc card pop" style="--d:1.50s"><div class="ic">📄</div><div class="ot">Reports</div><div class="os">Bilingual PDF (ZH/EN)</div></div></div>
- <div class="note">
-  <span class="badge g in" style="--d:2.0s">Bilingual UI</span>
-  <span class="badge in" style="--d:2.2s">Single-file offline</span>
-  <span class="badge g in" style="--d:2.4s">Every record sourced</span>
- </div>
-
+ <div class="kicker in" style="--d:.1s"><span class="nw">最新功能</span>風電實驗室</div>
+ <div class="h1 in" style="--d:.3s">動手闖 8 關，拿探究證書</div>
+ <div class="row"><div class="lvs"><div class="lv in" style="--d:0.60s;--t:1.70s"><div class="no">第 1 關</div><div class="ic">💨</div><div class="nm">風的能量</div><div class="ok">✓</div></div><div class="lv in" style="--d:0.68s;--t:2.03s"><div class="no">第 2 關</div><div class="ic">📏</div><div class="nm">風機放大</div><div class="ok">✓</div></div><div class="lv in" style="--d:0.76s;--t:2.36s"><div class="no">第 3 關</div><div class="ic">📊</div><div class="nm">容量因數</div><div class="ok">✓</div></div><div class="lv in" style="--d:0.84s;--t:2.69s"><div class="no">第 4 關</div><div class="ic">🌀</div><div class="nm">尾流</div><div class="ok">✓</div></div><div class="lv in" style="--d:0.92s;--t:3.02s"><div class="no">第 5 關</div><div class="ic">🌊</div><div class="nm">為什麼到海上</div><div class="ok">✓</div></div><div class="lv in" style="--d:1.00s;--t:3.35s"><div class="no">第 6 關</div><div class="ic">⚡</div><div class="nm">台灣此刻</div><div class="ok">✓</div></div><div class="lv in" style="--d:1.08s;--t:3.68s"><div class="no">第 7 關</div><div class="ic">💰</div><div class="nm">成本下降</div><div class="ok">✓</div></div><div class="lv in" style="--d:1.16s;--t:4.01s"><div class="no">第 8 關</div><div class="ic">⚠️</div><div class="nm">事件與教訓</div><div class="ok">✓</div></div></div>
+  <div class="ct pop" style="--d:4.4s"><div><div style="font-size:92px;line-height:1.1">🏅</div><div class="t">探究完成證書</div><div class="s">8 關全部過關</div></div></div></div>
+ <div class="bs"><span class="badge in" style="--d:1.5s">🎚️ 國中／高中兩種難度</span><span class="badge in" style="--d:1.7s">👩‍🏫 教案與學習單</span><span class="badge in" style="--d:1.9s">📥 CSV 資料下載</span></div>
 </div>
 <div class="mark">DOF Lab<b>.</b> · doflab.cc</div>
 <div class="vig" style="z-index:3"></div>

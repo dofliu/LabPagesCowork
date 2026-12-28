@@ -66,39 +66,56 @@ body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft Jhen
 .in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 .pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 /* ▼▼ 本景專屬 CSS ▼▼ */
-
-.hero-img img{opacity:.42;animation:pan 7s linear both}
-@keyframes pan{from{transform:scale(1.12) translateX(30px)}to{transform:scale(1.12) translateX(-60px)}}
-.tw{margin-top:46px;display:flex;gap:26px}
-
+.h1{filter:drop-shadow(0 8px 30px rgba(8,14,28,.75))}
+.sub,.kicker{text-shadow:0 2px 18px rgba(8,14,28,.9)}
+.tw{margin-top:38px;display:flex;gap:24px}
+.stage{padding-bottom:210px}
+.chip{background:rgba(13,24,44,.82);border-color:rgba(246,189,116,.45)}
 /* ▲▲ 本景專屬 CSS ▲▲ */
 </style></head>
 <body>
-<div class="bg"></div><div class="aur a"></div><div class="aur b"></div><div class="grid"></div>
-<!-- 粒子層：開場/結尾景保留，功能景可刪 -->
-<canvas id="fx" style="position:absolute;inset:0;z-index:1;pointer-events:none"></canvas>
+
+<canvas id="sea" style="position:absolute;inset:0;z-index:0"></canvas>
 <script>
-const cv=document.getElementById('fx');cv.width=1920;cv.height=1080;const cx=cv.getContext('2d');
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const P=[];for(let i=0;i<80;i++){P.push({x:rnd()*1920,y:rnd()*1080,r:.8+rnd()*2.6,s:.12+rnd()*.5,o:.12+rnd()*.4,
- hue:rnd()<.6?'217,173,91':'210,96,47',ph:rnd()*6.28});}
-function draw(){const t=performance.now()/1000;cx.clearRect(0,0,1920,1080);
- for(const p of P){const y=(p.y-t*38*p.s)%1080,yy=y<0?y+1080:y;const x=p.x+Math.sin(t*.5+p.ph)*26;
-  const tw=.55+.45*Math.sin(t*1.7+p.ph*3);cx.beginPath();cx.arc(x,yy,p.r,0,6.283);
-  cx.fillStyle=`rgba(${p.hue},${(p.o*tw).toFixed(3)})`;cx.fill();}
+
+// 通用三葉片風機：給畫布座標（塔底 x,y）、塔高像素 h、葉輪角 a、配色
+function turbine(c,x,y,h,a,col,al,yaw){yaw=yaw===undefined?.86:yaw;const r=h*.62,hx=x,hy=y-h;c.save();c.globalAlpha=al;
+ const g=c.createLinearGradient(x-h*.03,0,x+h*.03,0);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);
+ c.fillStyle=g;c.beginPath();c.moveTo(x-h*.026,y);c.lineTo(x-h*.014,hy);c.lineTo(x+h*.014,hy);c.lineTo(x+h*.026,y);c.fill();
+ c.fillStyle=col[1];c.beginPath();c.ellipse(x+h*.02,hy,h*.05,h*.026,0,0,6.283);c.fill();
+ for(let k=0;k<3;k++){const t=a+k*2.0944,ux=Math.cos(t)*yaw,uy=Math.sin(t),nx=-Math.sin(t)*yaw,ny=Math.cos(t);
+  const q=(d,w)=>[hx+ux*r*d+nx*r*w,hy+uy*r*d+ny*r*w];
+  c.fillStyle=k==0?col[0]:col[2];c.beginPath();c.moveTo(...q(.02,-.018));c.quadraticCurveTo(...q(.2,-.062),...q(1,-.006));c.lineTo(...q(1,.006));c.quadraticCurveTo(...q(.3,.022),...q(.02,.018));c.fill();}
+ c.fillStyle=col[0];c.beginPath();c.arc(hx,hy,h*.03,0,6.283);c.fill();c.restore();}
+
+{const cv=document.getElementById('sea');cv.width=1920;cv.height=1080;const c=cv.getContext('2d');
+let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const st=[...Array(90)].map(()=>[R()*1920,R()*420,.6+R()*1.5,R()*6]);
+const gl=[...Array(260)].map(()=>[R(),R(),R()*6.28]);
+const T=[[150,205,.2],[330,150,1.1],[505,118,2.2],[1330,112,.6],[1490,140,1.7],[1650,190,.9],[1820,270,2.6]];
+const HZ=800;
+function draw(){const t=performance.now()/1000;
+ let g=c.createLinearGradient(0,0,0,HZ);g.addColorStop(0,'#0b1a30');g.addColorStop(.45,'#23365a');g.addColorStop(.75,'#8a4b4a');g.addColorStop(.93,'#e2854b');g.addColorStop(1,'#f6bd74');
+ c.fillStyle=g;c.fillRect(0,0,1920,HZ);
+ g=c.createRadialGradient(960,HZ,10,960,HZ,560);g.addColorStop(0,'rgba(255,226,160,.75)');g.addColorStop(.25,'rgba(255,180,100,.32)');g.addColorStop(1,'rgba(255,150,80,0)');c.fillStyle=g;c.fillRect(0,0,1920,HZ);
+ for(const p of st){c.fillStyle=`rgba(255,246,225,${.25+.25*Math.sin(t*1.6+p[3])})`;c.fillRect(p[0],p[1],p[2],p[2]);}
+ g=c.createLinearGradient(0,HZ,0,1080);g.addColorStop(0,'#b0643f');g.addColorStop(.12,'#4b3c4d');g.addColorStop(1,'#0a1424');c.fillStyle=g;c.fillRect(0,HZ,1920,280);
+ for(const p of gl){const d=p[1]*p[1],y=HZ+3+d*270,w=8+d*110,x=((p[0]*2200+t*(8+d*36))%2200)-140,near=Math.exp(-Math.pow((x-960)/(120+d*330),2));
+  c.fillStyle=`rgba(255,${190+near*30|0},${130+near*30|0},${(.05+near*.42)*(.6+.4*Math.sin(t*2+p[2]))})`;c.fillRect(x,y,w,1+d*3.4);}
+ const e=1-Math.pow(1-Math.min(1,t/2.2),3);
+ for(const q of T)turbine(c,q[0],HZ+q[1]*.07,q[1]*1.55*(.75+.25*e),q[2]+t*1.15,['#2b2a3c','#171a2b','#23243a'],e);
  requestAnimationFrame(draw);}
-requestAnimationFrame(draw);
+requestAnimationFrame(draw);}
 </script>
-<div class="hero-img"><img src="assets/asset_01.jpg"></div><div class="scrim"></div>
 <div class="stage" style="z-index:2;--dur:7s">
 
- <div class="kicker in" style="--d:.15s">DOF LAB · 風能資訊平台</div>
- <div class="h1 pop" style="--d:.5s;margin-top:30px;font-size:184px">風電風情</div>
- <div class="sub in" style="--d:1.0s;margin-top:6px;font-size:44px;letter-spacing:.2em;color:var(--gold)">Taiwan Wind Watch</div>
- <div class="sub in" style="--d:1.5s;margin-top:34px">台灣風電即時資訊 <span class="accent">×</span> 全球風電發展 45 年</div>
+ <div class="kicker in" style="--d:.15s;color:#f6c98a">DOF LAB · 風能資訊平台</div>
+ <div class="h1 pop" style="--d:.5s;margin-top:22px;font-size:184px">風電風情</div>
+ <div class="sub in" style="--d:1.2s;margin-top:20px;font-size:46px;color:#fff3df">從 3D 地球儀，一路走進風場裡</div>
  <div class="tw">
-  <div class="chip in" style="--d:2.1s">🇹🇼 台灣此刻</div>
-  <div class="chip in" style="--d:2.3s">🌏 全球 1980–2025</div>
+  <div class="chip in" style="--d:1.9s">🇹🇼 台灣此刻出力</div>
+  <div class="chip in" style="--d:2.1s">🌏 全球 1980–2025</div>
+  <div class="chip in" style="--d:2.3s">🧭 實景視角</div>
  </div>
 
 </div>

@@ -1,7 +1,31 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "windfarmtaiwan",
+      "title": "風電風情：台灣與全球風電",
+      "tagline": "走進風場實景，看台灣與全球45年",
+      "category": "wind_energy",
+      "date": "2026-12-29",
+      "video": "assets/showcase/windfarmtaiwan.mp4",
+      "cover": "assets/showcase/windfarmtaiwan.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/windfarmTaiwan",
+      "tech": [
+        "JavaScript",
+        "Three.js",
+        "Leaflet",
+        "Python",
+        "GitHub Actions"
+      ],
+      "repo": "dofliu/windfarmTaiwan",
+      "duration": 30.1,
+      "title_en": "Taiwan Wind Watch",
+      "tagline_en": "Step into wind farms; Taiwan live, 45 years of global wind",
+      "video_en": "assets/showcase/windfarmtaiwan.en.mp4",
+      "cover_en": "assets/showcase/windfarmtaiwan.en.jpg"
+    },
     {
       "id": "agent-office",
       "title": "Agent Office 看板",
@@ -1211,30 +1235,6 @@
       ],
       "video_en": "assets/showcase/ai-unknown-device-lab.en.mp4",
       "cover_en": "assets/showcase/ai-unknown-device-lab.en.jpg"
-    },
-    {
-      "id": "windfarmtaiwan",
-      "title": "風電風情：台灣與全球風電",
-      "tagline": "台灣風電即時出力 × 全球45年",
-      "category": "wind_energy",
-      "date": "2026-10-25",
-      "video": "assets/showcase/windfarmtaiwan.mp4",
-      "cover": "assets/showcase/windfarmtaiwan.jpg",
-      "source_type": "repo",
-      "source_url": "https://github.com/dofliu/windfarmTaiwan",
-      "tech": [
-        "JavaScript",
-        "Three.js",
-        "Leaflet",
-        "Python",
-        "GitHub Actions"
-      ],
-      "repo": "dofliu/windfarmTaiwan",
-      "duration": 30.1,
-      "title_en": "Taiwan Wind Watch",
-      "tagline_en": "Taiwan's live wind output × 45 years of global wind power",
-      "video_en": "assets/showcase/windfarmtaiwan.en.mp4",
-      "cover_en": "assets/showcase/windfarmtaiwan.en.jpg"
     },
     {
       "id": "controlboardtwin",

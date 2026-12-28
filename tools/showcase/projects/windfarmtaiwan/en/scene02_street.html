@@ -1,0 +1,154 @@
+<!doctype html>
+<!-- doflab.cc 專案動畫 · 場景模板（品牌版：暖墨底 + 燒赭/暖金/深林綠）
+     規則：1920×1080 固定；動畫從頁面載入 t=0 起算；禁止外連資源（file:// 離線渲染）。
+     本地圖片放同層 assets/，用相對路徑 <img src="assets/shot_01.png">。
+     每景只改 <title>、.stage 的 --dur、以及 <div class="stage"> 內的內容。 -->
+<html lang="en"><head><meta charset="utf-8"><title>Scene02 sea-level view</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#15110d}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#f6efe3;position:relative}
+/* 品牌色 */
+:root{--paper:#faf6ef;--rust:#d2602f;--rust-deep:#b4451f;--gold:#d9ad5b;--forest:#5f9e86;--ink:#15110d}
+/* ── 背景：暖墨底 + 燒赭/暖金光暈 + 紙紋格線 + 暗角 ── */
+.bg{position:absolute;inset:0;background:
+ radial-gradient(1200px 800px at 22% 18%,rgba(210,96,47,.17),transparent 62%),
+ radial-gradient(1100px 760px at 80% 84%,rgba(217,173,91,.14),transparent 60%),
+ linear-gradient(160deg,#241c15 0%,#15110d 58%,#0d0a07 100%)}
+.aur{position:absolute;width:1500px;height:1500px;border-radius:50%;filter:blur(90px);opacity:.45;mix-blend-mode:screen}
+.aur.a{background:radial-gradient(circle,rgba(210,96,47,.30),transparent 62%);left:-460px;top:-560px;animation:drift1 22s ease-in-out infinite alternate}
+.aur.b{background:radial-gradient(circle,rgba(95,158,134,.26),transparent 62%);right:-520px;bottom:-620px;animation:drift2 26s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-130px,-80px) scale(1.08)}}
+.vig{position:absolute;inset:0;background:radial-gradient(1600px 1000px at 50% 46%,transparent 58%,rgba(0,0,0,.5) 100%);pointer-events:none}
+.grid{position:absolute;inset:0;opacity:.045;background-image:linear-gradient(rgba(246,239,227,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(246,239,227,.5) 1px,transparent 1px);background-size:64px 64px}
+/* 左下品牌浮水印（每景都在，維持系列感） */
+.mark{position:absolute;left:64px;bottom:48px;z-index:4;font-size:26px;font-weight:700;letter-spacing:.08em;color:rgba(246,239,227,.55)}
+.mark b{color:var(--rust)}
+/* ── 鏡頭慢推（--dur 設成本景秒數） ── */
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ --dur:7s;animation:cam var(--dur) ease-in-out both}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.05)}}
+/* ── 字體系統 ── */
+.kicker{font-size:30px;font-weight:700;letter-spacing:.5em;text-indent:.5em;color:var(--gold);text-transform:uppercase}
+.h1{font-size:112px;font-weight:900;line-height:1.14;text-align:center;letter-spacing:.01em;
+ background:linear-gradient(100deg,#fff8ec 18%,#f0c98a 52%,#e58a5c 84%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 8px 40px rgba(210,96,47,.22))}
+.sub{font-size:40px;font-weight:400;color:rgba(246,239,227,.8);text-align:center;line-height:1.6}
+.accent{color:var(--gold);font-weight:700}
+/* ── 元件 ── */
+.chip{display:inline-flex;align-items:center;gap:16px;padding:20px 38px;border-radius:999px;font-size:36px;font-weight:700;white-space:nowrap;
+ background:rgba(40,31,23,.85);border:1.5px solid rgba(217,173,91,.28);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.card{background:linear-gradient(165deg,rgba(44,34,25,.94),rgba(24,19,14,.95));border:1.5px solid rgba(217,173,91,.22);
+ border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.badge{display:inline-block;padding:12px 26px;border-radius:12px;font-size:28px;font-weight:700;white-space:nowrap;
+ background:rgba(210,96,47,.15);border:1.5px solid rgba(210,96,47,.5);color:#f3a57e}
+.badge.g{background:rgba(95,158,134,.15);border-color:rgba(95,158,134,.5);color:#9fd6c1}
+/* ── 真實素材版位 ── */
+.shot{width:1400px;max-height:760px;border-radius:22px;overflow:hidden;background:#100c09;
+ border:1.5px solid rgba(217,173,91,.25);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.shot img{display:block;width:100%;height:auto}
+.frame{width:480px;height:480px;border-radius:26px;overflow:hidden;background:#100c09;border:1.5px solid rgba(217,173,91,.22);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.logo{height:130px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+.hero-img{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);opacity:.36;filter:saturate(.8) contrast(.95)}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;--scrim:.78;
+ background:radial-gradient(1400px 900px at 50% 46%,rgba(13,10,7,calc(var(--scrim)*.55)),transparent 70%),
+ linear-gradient(180deg,rgba(21,17,13,calc(var(--scrim)*.9)),rgba(13,10,7,var(--scrim)))}
+/* ── 進場動畫工具類（--d 控延遲；注意：結尾 transform 會蓋掉 translate 置中） ── */
+.in{opacity:0;animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .8s cubic-bezier(.2,1.4,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+.glow{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 18px rgba(210,96,47,.25))}50%{filter:drop-shadow(0 0 42px rgba(210,96,47,.55))}}
+.in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
+.pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
+/* ▼▼ 本景專屬 CSS ▼▼ */
+.nw{display:inline-block;padding:8px 22px;border-radius:10px;background:#e2703a;color:#fff;font-size:26px;font-weight:900;letter-spacing:.1em;text-indent:0;margin-right:22px;white-space:nowrap}
+
+.hd{position:absolute;left:80px;top:70px;padding:28px 44px 30px 36px;border-radius:24px;background:rgba(10,34,56,.72);border:1.5px solid rgba(255,255,255,.25)}
+.hd .kicker{letter-spacing:.2em;text-indent:0;color:#fff;font-size:32px;display:flex;align-items:center;text-shadow:0 2px 12px rgba(10,40,70,.6)}
+.hd .h1{text-align:left;font-size:80px;margin-top:14px;background:none;color:#fff;-webkit-text-fill-color:#fff;filter:drop-shadow(0 4px 18px rgba(8,38,66,.7))}
+.ui{background:rgba(12,28,44,.8);border:1.5px solid rgba(255,255,255,.28);color:#fff;box-shadow:0 14px 40px rgba(5,25,45,.35)}
+.vs{position:absolute;right:90px;top:82px;display:flex;flex-direction:column;gap:14px}
+.v{padding:16px 30px;border-radius:14px;font-size:32px;font-weight:700;white-space:nowrap}
+.v1{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d) both,off .4s linear 3.6s forwards}
+.v4{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d) both,on .4s linear 3.6s forwards}
+.v1{background:#e2703a}
+@keyframes off{to{background:rgba(12,28,44,.8)}}@keyframes on{to{background:#e2703a}}
+.mm{position:absolute;left:90px;bottom:120px;width:250px;height:250px;border-radius:20px;overflow:hidden}
+.cp{position:absolute;right:96px;bottom:104px;width:150px;height:150px;border-radius:50%}
+.nv{position:absolute;left:0;right:0;bottom:92px;display:flex;justify-content:center}
+.nv div{padding:20px 40px;border-radius:999px;font-size:34px;font-weight:700;white-space:nowrap}
+.mark{color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(0,30,55,.8)}.mark b{color:#ffb083}
+.vig{opacity:.35}
+
+/* ▲▲ 本景專屬 CSS ▲▲ */
+</style></head>
+<body>
+<canvas id="w" style="position:absolute;inset:0;z-index:0"></canvas>
+<div class="stage" style="z-index:2;--dur:6.5s">
+ <div class="hd in" style="--d:.1s">
+  <div class="kicker"><span class="nw">NEW</span>SEA-LEVEL VIEW</div>
+  <div class="h1 in" style="--d:.3s">Step inside a wind farm</div>
+ </div>
+ <div class="vs">
+  <div class="v ui v1" style="--d:.7s">🚢 On deck</div><div class="v ui in" style="--d:.85s">🗼 Tower base</div>
+  <div class="v ui in" style="--d:1s">🔝 Nacelle</div><div class="v ui v4" style="--d:1.15s">🦅 Overhead</div>
+ </div>
+ <div class="mm ui in" style="--d:1.2s"><canvas id="m" width="250" height="250"></canvas></div>
+ <div class="cp ui in" style="--d:1.3s"><canvas id="k" width="150" height="150"></canvas></div>
+ <div class="nv"><div class="ui in" style="--d:1.5s">Move stop by stop, look around freely</div></div>
+</div>
+<script>
+
+// 通用三葉片風機：給畫布座標（塔底 x,y）、塔高像素 h、葉輪角 a、配色
+function turbine(c,x,y,h,a,col,al,yaw){yaw=yaw===undefined?.86:yaw;const r=h*.62,hx=x,hy=y-h;c.save();c.globalAlpha=al;
+ const g=c.createLinearGradient(x-h*.03,0,x+h*.03,0);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);
+ c.fillStyle=g;c.beginPath();c.moveTo(x-h*.026,y);c.lineTo(x-h*.014,hy);c.lineTo(x+h*.014,hy);c.lineTo(x+h*.026,y);c.fill();
+ c.fillStyle=col[1];c.beginPath();c.ellipse(x+h*.02,hy,h*.05,h*.026,0,0,6.283);c.fill();
+ for(let k=0;k<3;k++){const t=a+k*2.0944,ux=Math.cos(t)*yaw,uy=Math.sin(t),nx=-Math.sin(t)*yaw,ny=Math.cos(t);
+  const q=(d,w)=>[hx+ux*r*d+nx*r*w,hy+uy*r*d+ny*r*w];
+  c.fillStyle=k==0?col[0]:col[2];c.beginPath();c.moveTo(...q(.02,-.018));c.quadraticCurveTo(...q(.2,-.062),...q(1,-.006));c.lineTo(...q(1,.006));c.quadraticCurveTo(...q(.3,.022),...q(.02,.018));c.fill();}
+ c.fillStyle=col[0];c.beginPath();c.arc(hx,hy,h*.03,0,6.283);c.fill();c.restore();}
+
+{const cv=document.getElementById('w');cv.width=1920;cv.height=1080;const c=cv.getContext('2d');
+const mc=document.getElementById('m').getContext('2d'),kc=document.getElementById('k').getContext('2d');
+let s=5;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const T=[];for(let i=-3;i<=3;i++)for(let j=0;j<6;j++)T.push([i*620+(j%2)*250,j*640+300,R()*6]);
+const W=[...Array(1500)].map(()=>[(R()-.5)*7000,R()*5200-500,R()*6.28]);
+const C=[...Array(9)].map((_,i)=>[i*330+R()*120,90+R()*330,.6+R()*.8,[...Array(8)].map(()=>[R()*230-115,R()*34-17,32+R()*46])]);
+const ez=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},F=1050;
+function draw(){const t=performance.now()/1000;
+ const a=ez((t-.2)/3.2),b=ez((t-3.5)/1.9);
+ const cam={x:-210+a*150-b*160,z:-260+a*330-b*900,y:14+b*500},yaw=-.16+a*.26-b*.12,pit=.17-b*.50;
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+ const pr=(x,y,z)=>{const dx=x-cam.x,dy=y-cam.y,dz=z-cam.z,X=dx*cy-dz*sy,Z=dx*sy+dz*cy,Y=dy*cp-Z*sp,D=Z*cp+dy*sp;return D<12?null:[960+X/D*F,600-Y/D*F,D];};
+ const hz=600+Math.tan(pit)*F;
+ let g=c.createLinearGradient(0,hz-900,0,hz);g.addColorStop(0,'#2f7fc0');g.addColorStop(.6,'#7db9e0');g.addColorStop(1,'#dff0f5');c.fillStyle=g;c.fillRect(0,0,1920,Math.max(0,hz)+2);
+ const sx=1500-yaw*900,syy=hz-520;g=c.createRadialGradient(sx,syy,8,sx,syy,420);g.addColorStop(0,'rgba(255,252,225,1)');g.addColorStop(.12,'rgba(255,246,205,.65)');g.addColorStop(1,'rgba(255,246,205,0)');c.fillStyle=g;c.fillRect(0,0,1920,Math.max(0,hz));
+ for(const q of C){const x=((q[0]-yaw*900+t*9)%3000)-300,y=hz-q[1]-110;for(const p of q[3]){const r=p[2]*q[2],X=x+p[0]*q[2],Y=y+p[1]*q[2];g=c.createRadialGradient(X,Y-r*.2,2,X,Y,r);g.addColorStop(0,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(X-r,Y-r,2*r,2*r);}}
+ g=c.createLinearGradient(0,hz,0,1080);g.addColorStop(0,'#a9d2de');g.addColorStop(.1,'#4e97b5');g.addColorStop(.55,'#1d6489');g.addColorStop(1,'#0e4365');c.fillStyle=g;c.fillRect(0,hz,1920,1080-hz);
+ for(const w of W){const p=pr(w[0],0,w[1]);if(!p||p[0]<-80||p[0]>2000||p[1]>1090)continue;const l=Math.min(90,16*F/p[2]);c.fillStyle=`rgba(235,250,255,${(.10+.16*Math.sin(t*2.2+w[2]))*Math.min(1,900/p[2]+.25)})`;c.fillRect(p[0]-l/2+Math.sin(t+w[2])*6,p[1],l,Math.max(1,Math.min(4,1.3*F/p[2])));}
+ const V=T.map(q=>[q,pr(q[0],0,q[1]),pr(q[0],150,q[1])]).filter(v=>v[1]&&v[2]).sort((A,B)=>B[1][2]-A[1][2]);
+ for(const[q,p,h]of V){const H=Math.hypot(p[0]-h[0],p[1]-h[1]),k=Math.min(1,1500/p[2]);
+  const e=pr(q[0]-95,0,q[1]+70);if(e){c.strokeStyle=`rgba(6,40,62,${.30*k})`;c.lineWidth=Math.max(1,H*.03);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(e[0],e[1]);c.stroke();}
+  const gy=H*.10;c.fillStyle='#e8b632';c.fillRect(p[0]-H*.032,p[1]-gy,H*.064,gy);
+  turbine(c,p[0],p[1]-gy,H*.92,q[2]+t*1.25,['#ffffff','#b9c9d3','#e6edf1'],.45+.55*k,.8);}
+ // 小地圖
+ mc.clearRect(0,0,250,250);const M=(x,z)=>[125+x/18,215-z/18];
+ const o=M(cam.x,Math.max(-300,cam.z));mc.fillStyle='rgba(90,190,255,.38)';mc.beginPath();mc.moveTo(...o);mc.arc(o[0],o[1],95,-1.5708+yaw-.46,-1.5708+yaw+.46);mc.fill();
+ for(const q of T){mc.fillStyle='#fff';mc.beginPath();mc.arc(...M(q[0],q[1]),4.5,0,6.283);mc.fill();}
+ mc.fillStyle='#4fc0ff';mc.beginPath();mc.arc(o[0],o[1],9,0,6.283);mc.fill();mc.strokeStyle='#fff';mc.lineWidth=3;mc.stroke();
+ // 羅盤
+ kc.clearRect(0,0,150,150);kc.save();kc.translate(75,75);kc.rotate(-yaw*2);
+ kc.fillStyle='#ff7a45';kc.beginPath();kc.moveTo(0,-34);kc.lineTo(12,0);kc.lineTo(-12,0);kc.fill();kc.fillStyle='#dfe9ef';kc.beginPath();kc.moveTo(0,34);kc.lineTo(12,0);kc.lineTo(-12,0);kc.fill();
+ kc.fillStyle='#fff';kc.font='700 26px sans-serif';kc.textAlign='center';kc.fillText('N',0,-42);kc.restore();
+ requestAnimationFrame(draw);}
+requestAnimationFrame(draw);}
+</script>
+<div class="mark">DOF Lab<b>.</b> · doflab.cc</div>
+<div class="vig" style="z-index:3"></div>
+</body></html>

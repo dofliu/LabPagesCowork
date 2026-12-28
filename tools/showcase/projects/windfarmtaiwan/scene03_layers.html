@@ -3,7 +3,7 @@
      規則：1920×1080 固定；動畫從頁面載入 t=0 起算；禁止外連資源（file:// 離線渲染）。
      本地圖片放同層 assets/，用相對路徑 <img src="assets/shot_01.png">。
      每景只改 <title>、.stage 的 --dur、以及 <div class="stage"> 內的內容。 -->
-<html lang="zh-Hant"><head><meta charset="utf-8"><title>Scene04 outputs</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>Scene03 globe layers</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#15110d}
@@ -66,28 +66,66 @@ body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft Jhen
 .in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 .pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 /* ▼▼ 本景專屬 CSS ▼▼ */
+.nw{display:inline-block;padding:8px 22px;border-radius:10px;background:#e2703a;color:#fff;font-size:26px;font-weight:900;letter-spacing:.1em;text-indent:0;margin-right:22px;white-space:nowrap}
 
-.og{display:grid;grid-template-columns:repeat(3,440px);gap:34px;margin-top:50px}
-.oc{height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.ic{font-size:66px}.ot{font-size:44px;font-weight:900}.os{font-size:28px;color:rgba(246,239,227,.7);white-space:nowrap}
-.note{margin-top:44px;display:flex;gap:22px}
+.bg{background:radial-gradient(1100px 900px at 72% 50%,#17385c,transparent 70%),linear-gradient(160deg,#0c1c33,#081222 70%)}
+.L{position:absolute;left:110px;top:0;bottom:0;width:820px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.L .kicker{letter-spacing:.2em;text-indent:0;display:flex;align-items:center;color:#8fd0ff}
+.L .h1{text-align:left;font-size:84px;margin-top:26px;background:linear-gradient(100deg,#fff 20%,#bfe2ff 90%);-webkit-background-clip:text;background-clip:text}
+.st{display:flex;gap:26px;margin-top:44px}
+.sc{width:300px;padding:26px 32px;border-radius:22px;background:rgba(16,38,66,.85);border:1.5px solid rgba(143,208,255,.3)}
+.sc b{display:block;font-size:84px;line-height:1.1;font-weight:900}
+.sc span{font-size:30px;color:rgba(230,243,255,.85)}
+.lg{display:flex;gap:28px;margin-top:38px;font-size:28px;font-weight:700;color:rgba(230,243,255,.92);white-space:nowrap}
+.lg i{display:inline-block;width:20px;height:20px;border-radius:50%;margin-right:12px;vertical-align:-2px}
+.bs{display:flex;gap:18px;margin-top:38px}
+.badge{background:rgba(79,160,220,.16);border-color:rgba(143,208,255,.5);color:#bfe2ff}
 
 /* ▲▲ 本景專屬 CSS ▲▲ */
 </style></head>
 <body>
-<div class="bg"></div><div class="aur a"></div><div class="aur b"></div><div class="grid"></div>
+<div class="bg"></div><div class="grid"></div>
+<canvas id="g" style="position:absolute;inset:0;z-index:1"></canvas>
 <div class="stage" style="z-index:2;--dur:6.5s">
-
- <div class="kicker in" style="--d:.1s">ONE SITE · TWO SCALES</div>
- <div class="h1 in" style="--d:.3s;font-size:86px;margin-top:18px">看得懂、帶得走的風電資訊</div>
- <div class="og"><div class="oc card pop" style="--d:0.60s"><div class="ic">🏠</div><div class="ot">首頁</div><div class="os">台灣此刻 × 全球累計</div></div><div class="oc card pop" style="--d:0.78s"><div class="ic">⚡</div><div class="ot">台灣即時</div><div class="os">量柱、風場牆、地圖</div></div><div class="oc card pop" style="--d:0.96s"><div class="ic">🌏</div><div class="ot">全球發展</div><div class="os">導覽與故事巡禮</div></div><div class="oc card pop" style="--d:1.14s"><div class="ic">📚</div><div class="ot">風電知識</div><div class="os">13 章圖文與小辭典</div></div><div class="oc card pop" style="--d:1.32s"><div class="ic">🧭</div><div class="ot">探險版</div><div class="os">給中小學生的旅程</div></div><div class="oc card pop" style="--d:1.50s"><div class="ic">📄</div><div class="ot">觀察報告</div><div class="os">中英雙語 PDF</div></div></div>
- <div class="note">
-  <span class="badge g in" style="--d:2.0s">中英雙語介面</span>
-  <span class="badge in" style="--d:2.2s">單檔離線版</span>
-  <span class="badge g in" style="--d:2.4s">資料來源逐筆標註</span>
+ <div class="L">
+  <div class="kicker in" style="--d:.1s"><span class="nw">最新功能</span>地球儀圖層</div>
+  <div class="h1 in" style="--d:.3s">打開圖層<br>看港口與大事件</div>
+  <div class="st">
+   <div class="sc in" style="--d:.8s"><b id="n1" style="color:#ff9d75">0</b><span>離岸風電港口</span></div>
+   <div class="sc in" style="--d:1s"><b id="n2" style="color:#ff7d9d">0</b><span>重大事件與事故</span></div>
+  </div>
+  <div class="lg in" style="--d:1.6s"><span><i style="background:#ff8a5b"></i>港口</span><span><i style="background:#f04271"></i>事故</span><span><i style="background:#ffffff"></i>里程碑</span><span><i style="background:#a78bfa"></i>政策與社會</span></div>
+  <div class="bs"><span class="badge pop" style="--d:4.1s">🌙 晨昏線與夜間燈光</span><span class="badge pop" style="--d:4.4s">🖥️ 展覽待機模式</span></div>
  </div>
-
 </div>
+<script src="assets/geo.js"></script>
+<script>
+{const cv=document.getElementById('g');cv.width=1920;cv.height=1080;const c=cv.getContext('2d'),D=Math.PI/180;
+const COL={port:'#ff8a5b',inc:'#f04271',ms:'#ffffff',pol:'#a78bfa'},ez=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+const mk=(lo0,la0,r)=>{const s0=Math.sin(la0*D),c0=Math.cos(la0*D);return(lo,la)=>{const l=(lo-lo0)*D,s=Math.sin(la*D),k=Math.cos(la*D),z=s0*s+c0*k*Math.cos(l);return[1385+r*k*Math.sin(l),540-r*(c0*s-s0*k*Math.cos(l)),z];}};
+// 依終點視角把鄰近的點合成數字圈（真實筆數）
+const E=mk(8,46,650),CL=[];for(const p of GEO.pts){const q=E(p[0],p[1]);if(q[2]<.55)continue;let b=null,d=80;for(const k of CL){const e=Math.hypot(k.x-q[0],k.y-q[1]);if(e<d){d=e;b=k}}
+ if(!b){b={x:q[0],y:q[1],lo:p[0],la:p[1],n:0,k:{}};CL.push(b)}b.n++;b.k[p[2]]=(b.k[p[2]]||0)+1;}
+const CR=k=>22+Math.sqrt(k.n)*5.6;for(const k of CL){k.ox=k.x;k.oy=k.y}
+for(let z=0;z<200;z++)for(const a of CL)for(const b of CL){if(a===b)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,w=CR(a)+CR(b)+16-d;if(w>0){a.x-=dx/d*w/2;a.y-=dy/d*w/2;b.x+=dx/d*w/2;b.y+=dy/d*w/2}}
+function draw(){const t=performance.now()/1000,m=ez((t-1.6)/2.4),r=430+220*m,f=mk(128-120*m-(1-ez(t/2))*25,18+28*m,r);
+ c.clearRect(0,0,1920,1080);c.save();
+ // 左側留給文字：地球向左淡出
+ let g=c.createRadialGradient(1385,540,r*.96,1385,540,r*1.14);g.addColorStop(0,'rgba(110,190,255,.45)');g.addColorStop(1,'rgba(110,190,255,0)');c.fillStyle=g;c.beginPath();c.arc(1385,540,r*1.14,0,6.283);c.fill();
+ g=c.createRadialGradient(1385-r*.3,540-r*.35,r*.1,1385,540,r);g.addColorStop(0,'#1d4a78');g.addColorStop(1,'#0a2240');c.fillStyle=g;c.beginPath();c.arc(1385,540,r,0,6.283);c.fill();
+ c.strokeStyle='rgba(143,208,255,.10)';c.lineWidth=1;for(let a=-180;a<180;a+=20){c.beginPath();let on=0;for(let b=-80;b<=80;b+=5){const q=f(a,b);if(q[2]<0){on=0;continue}on?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);on=1}c.stroke()}
+ for(const[k,l]of GEO.lines){c.beginPath();let on=0,v=0;for(let i=0;i<l.length;i+=2){const q=f(l[i],l[i+1]);if(q[2]<.02){on=0;continue}v=1;on?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);on=1}
+  if(!v)continue;c.fillStyle='rgba(96,150,140,.22)';c.fill();c.strokeStyle='rgba(176,222,214,.6)';c.lineWidth=1.5;c.stroke();}
+ const cl=ez((t-4)/.8);
+ GEO.pts.forEach((p,i)=>{const q=f(p[0],p[1]);if(q[2]<.05)return;const a=Math.min(1,Math.max(0,(t-.7-i*.004)*2.5))*(1-cl*.94);if(a<=0)return;c.globalAlpha=a;c.fillStyle=COL[p[2]];c.beginPath();c.arc(q[0],q[1],6+2*m,0,6.283);c.fill();c.strokeStyle='rgba(6,18,34,.8)';c.lineWidth=2;c.stroke();});
+ if(cl>0)for(const k of CL){const q=[k.x,k.y];if(q[0]<1000)continue;const R=CR(k)*cl;c.globalAlpha=cl;c.fillStyle='rgba(8,22,42,.94)';c.beginPath();c.arc(q[0],q[1],R,0,6.283);c.fill();
+  let a=-1.5708;c.lineWidth=8;for(const n in k.k){const z=a+k.k[n]/k.n*6.2832;c.strokeStyle=COL[n];c.beginPath();c.arc(q[0],q[1],R,a,z);c.stroke();a=z}
+  c.fillStyle='#fff';c.font=`900 ${Math.round(R*.8)}px "Noto Sans CJK TC",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(k.n,q[0],q[1]+1);}
+ c.globalAlpha=1;c.globalCompositeOperation='destination-out';g=c.createLinearGradient(800,0,1090,0);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,1090,1080);c.restore();
+ const u=ez((t-1)/1.5);document.getElementById('n1').textContent=Math.round(142*u);document.getElementById('n2').textContent=Math.round(199*u);
+ requestAnimationFrame(draw);}
+requestAnimationFrame(draw);}
+</script>
 <div class="mark">DOF Lab<b>.</b> · doflab.cc</div>
 <div class="vig" style="z-index:3"></div>
 </body></html>
