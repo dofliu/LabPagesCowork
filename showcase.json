@@ -1,7 +1,32 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "plc-st-auto",
+      "title": "PLC ST Auto",
+      "tagline": "需求到 PLC 程式，虛擬機架先跑一遍",
+      "category": "industrial_ai",
+      "date": "2026-12-30",
+      "video": "assets/showcase/plc-st-auto.mp4",
+      "cover": "assets/showcase/plc-st-auto.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/PLC_ST_Auto",
+      "tech": [
+        "Python",
+        "IEC 61131-3 ST",
+        "LLM",
+        "RAG",
+        "S7-1200",
+        "PLCopen"
+      ],
+      "repo": "dofliu/PLC_ST_Auto",
+      "duration": 30.1,
+      "title_en": "PLC ST Auto",
+      "tagline_en": "From request to PLC code, tested on a virtual rack first",
+      "video_en": "assets/showcase/plc-st-auto.en.mp4",
+      "cover_en": "assets/showcase/plc-st-auto.en.jpg"
+    },
     {
       "id": "windfarmtaiwan",
       "title": "風電風情：台灣與全球風電",
@@ -1002,30 +1027,6 @@
       "tagline_en": "One classroom photo, attendance for the whole class",
       "video_en": "assets/showcase/face-attendance-ai.en.mp4",
       "cover_en": "assets/showcase/face-attendance-ai.en.jpg"
-    },
-    {
-      "id": "plc-st-auto",
-      "title": "PLC ST Auto",
-      "tagline": "一句需求產出可上機的 PLC 程式",
-      "category": "industrial_ai",
-      "date": "2026-11-01",
-      "video": "assets/showcase/plc-st-auto.mp4",
-      "cover": "assets/showcase/plc-st-auto.jpg",
-      "source_type": "repo",
-      "source_url": "https://github.com/dofliu/PLC_ST_Auto",
-      "tech": [
-        "Python",
-        "IEC 61131-3 ST",
-        "LLM",
-        "RAG",
-        "PLCopen"
-      ],
-      "repo": "dofliu/PLC_ST_Auto",
-      "duration": 30.1,
-      "title_en": "PLC ST Auto",
-      "tagline_en": "From one requirement sentence to PLC-ready code",
-      "video_en": "assets/showcase/plc-st-auto.en.mp4",
-      "cover_en": "assets/showcase/plc-st-auto.en.jpg"
     },
     {
       "id": "ai-stock-prediction",

@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- doflab.cc 專案動畫 · PLC ST Auto（控制盤配色版；規則同 scene_template.html） -->
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>機架視圖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0c1214}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#eef5f1;position:relative}
+/* 本片配色：控制盤石墨 + 燈號綠 + 琥珀（系列色的燒赭保留在浮水印） */
+:root{--rust:#d2602f;--gold:#ffbe5c;--led:#5dff8a;--blue:#74baff;--forest:#5f9e86}
+.bg{position:absolute;inset:0;background:radial-gradient(1200px 760px at 20% 12%,rgba(93,255,138,.10),transparent 62%),radial-gradient(1100px 760px at 84% 88%,rgba(255,190,92,.11),transparent 60%),linear-gradient(160deg,#1a2427 0%,#0f1618 56%,#090d0f 100%)}
+.grid{position:absolute;inset:0;opacity:.06;background-image:linear-gradient(rgba(200,235,220,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(200,235,220,.6) 1px,transparent 1px);background-size:64px 64px}
+.vig{position:absolute;inset:0;background:radial-gradient(1600px 1000px at 50% 46%,transparent 58%,rgba(0,0,0,.5) 100%);pointer-events:none}
+.mark{position:absolute;left:64px;bottom:40px;z-index:4;font-size:26px;font-weight:700;letter-spacing:.08em;color:rgba(238,245,241,.55)}
+.mark b{color:var(--rust)}
+/* ── 鏡頭慢推（--dur 設成本景秒數） ── */
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ --dur:7s;animation:cam var(--dur) ease-in-out both}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.05)}}
+/* ── 字體系統 ── */
+.kicker{font-size:30px;font-weight:700;letter-spacing:.5em;text-indent:.5em;color:var(--gold);text-transform:uppercase}
+.h1{font-size:112px;font-weight:900;line-height:1.14;text-align:center;letter-spacing:.01em;
+ background:linear-gradient(100deg,#fff8ec 18%,#f0c98a 52%,#e58a5c 84%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 8px 40px rgba(210,96,47,.22))}
+.sub{font-size:40px;font-weight:400;color:rgba(246,239,227,.8);text-align:center;line-height:1.6}
+.accent{color:var(--gold);font-weight:700}
+/* ── 元件 ── */
+.chip{display:inline-flex;align-items:center;gap:16px;padding:20px 38px;border-radius:999px;font-size:36px;font-weight:700;white-space:nowrap;
+ background:rgba(40,31,23,.85);border:1.5px solid rgba(217,173,91,.28);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.card{background:linear-gradient(165deg,rgba(44,34,25,.94),rgba(24,19,14,.95));border:1.5px solid rgba(217,173,91,.22);
+ border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.badge{display:inline-block;padding:12px 26px;border-radius:12px;font-size:28px;font-weight:700;white-space:nowrap;
+ background:rgba(210,96,47,.15);border:1.5px solid rgba(210,96,47,.5);color:#f3a57e}
+.badge.g{background:rgba(95,158,134,.15);border-color:rgba(95,158,134,.5);color:#9fd6c1}
+/* ── 真實素材版位 ── */
+.shot{width:1400px;max-height:760px;border-radius:22px;overflow:hidden;background:#100c09;
+ border:1.5px solid rgba(217,173,91,.25);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.shot img{display:block;width:100%;height:auto}
+.frame{width:480px;height:480px;border-radius:26px;overflow:hidden;background:#100c09;border:1.5px solid rgba(217,173,91,.22);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.logo{height:130px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+.hero-img{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);opacity:.36;filter:saturate(.8) contrast(.95)}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;--scrim:.78;
+ background:radial-gradient(1400px 900px at 50% 46%,rgba(13,10,7,calc(var(--scrim)*.55)),transparent 70%),
+ linear-gradient(180deg,rgba(21,17,13,calc(var(--scrim)*.9)),rgba(13,10,7,var(--scrim)))}
+/* ── 進場動畫工具類（--d 控延遲；注意：結尾 transform 會蓋掉 translate 置中） ── */
+.in{opacity:0;animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .8s cubic-bezier(.2,1.4,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+.glow{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 18px rgba(210,96,47,.25))}50%{filter:drop-shadow(0 0 42px rgba(210,96,47,.55))}}
+.in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
+.pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
+.h1{background:linear-gradient(100deg,#ffffff 14%,#bff5cf 52%,#ffbe5c 92%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 8px 36px rgba(93,255,138,.16))}
+.sub{color:rgba(238,245,241,.84)}
+.chip{background:rgba(24,34,37,.9);border-color:rgba(93,255,138,.32)}
+.card{background:linear-gradient(165deg,rgba(33,45,49,.96),rgba(17,24,27,.97));border-color:rgba(160,210,190,.22)}
+.badge{background:rgba(255,190,92,.14);border-color:rgba(255,190,92,.55);color:#ffd08a}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 18px rgba(93,255,138,.18))}50%{filter:drop-shadow(0 0 40px rgba(93,255,138,.42))}}
+.mono{font-family:"DejaVu Sans Mono","Noto Sans Mono CJK TC",monospace}
+/* 機架：熄燈底圖 + 亮燈圖逐區顯示（座標以 1624×669 原圖計） */
+.rack{position:relative;width:1624px;height:669px;transform-origin:0 0}
+.rack img{position:absolute;left:0;top:0;width:1624px;height:669px;display:block}
+.rack .on{opacity:0;animation:lit .18s linear forwards;animation-delay:var(--l)}
+@keyframes lit{to{opacity:1}}
+.rackbox{overflow:hidden;border-radius:18px;box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 0 1.5px rgba(160,210,190,.25)}
+/* ▼▼ 本景專屬 CSS ▼▼ */
+.mid{display:flex;gap:30px;margin-top:32px;align-items:stretch}
+.side{display:flex;flex-direction:column;gap:22px;width:460px}
+.ft{flex:1;padding:0 28px;display:flex;align-items:center;gap:20px;font-size:29px;font-weight:700;line-height:1.4}.ft i{font-style:normal;font-size:44px}
+.wv{width:1610px;margin-top:26px;padding:16px 30px}.wv svg{display:block;width:1550px;height:176px}
+.wv text{font-size:22px;fill:rgba(238,245,241,.8);font-family:"DejaVu Sans Mono",monospace}
+.wv path{fill:none;stroke:#5dff8a;stroke-width:4}.wv path.f{stroke:none;fill:rgba(93,255,138,.14)}
+.rv{animation:rv 3.4s linear both;animation-delay:1.4s}@keyframes rv{from{clip-path:inset(0 1330px 0 0)}to{clip-path:inset(0 0 0 0)}}
+.cur{stroke:#ffbe5c;stroke-width:3;stroke-dasharray:8 6;animation:cu 3.4s linear both;animation-delay:1.4s}@keyframes cu{from{transform:none}to{transform:translateX(1330px)}}
+.note{margin-top:16px;font-size:22px;color:rgba(238,245,241,.55)}
+/* ▲▲ 本景專屬 CSS ▲▲ */
+</style></head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+
+<div class="stage" style="z-index:2;--dur:6.5s">
+<!-- ▼▼ 本景內容 ▼▼ -->
+ <div class="kicker in" style="--d:.1s">最新功能 · S7-1200 機架視圖</div>
+ <div class="h1 in" style="--d:.25s;font-size:80px;margin-top:10px">還沒接線，燈號先跑一遍</div>
+ <div class="mid"><div class="in" style="--d:.6s"><div class="rackbox" style="width:1121px;height:462px"><div class="rack" style="transform:scale(0.69)"><img src="assets/rack_off.png"><img class="on" src="assets/rack_on.png" style="--l:1.2s;clip-path:inset(160px 1536px 457px 20px)"><img class="on" src="assets/rack_on.png" style="--l:1.25s;clip-path:inset(262px 184px 347px 780px)"><img class="on" src="assets/rack_on.png" style="--l:1.35s;clip-path:inset(166px 994px 449px 392px)"><img class="on" src="assets/rack_on.png" style="--l:1.45s;clip-path:inset(166px 174px 465px 1412px)"><img class="on" src="assets/rack_on.png" style="--l:1.7s;clip-path:inset(440px 1072px 169px 500px)"><img class="on" src="assets/rack_on.png" style="--l:1.7s;clip-path:inset(160px 448.5px 473.5px 1056px)"><img class="on" src="assets/rack_on.png" style="--l:2.0s;clip-path:inset(160px 746.5px 473.5px 758px)"><img class="on" src="assets/rack_on.png" style="--l:2.3s;clip-path:inset(160px 330px 473.5px 1175.5px)"><img class="on" src="assets/rack_on.png" style="--l:2.6s;clip-path:inset(160px 628px 473.5px 877.5px)"><img class="on" src="assets/rack_on.png" style="--l:2.9s;clip-path:inset(195.5px 448.5px 441px 1056px)"><img class="on" src="assets/rack_on.png" style="--l:3.2s;clip-path:inset(195.5px 746.5px 441px 758px)"><img class="on" src="assets/rack_on.png" style="--l:3.5s;clip-path:inset(195.5px 330px 441px 1175.5px)"></div></div></div>
+  <div class="side"><div class="ft card in" style="--d:1.6s"><i>👆</i><span>點輸入燈＝切換開關</span></div><div class="ft card in" style="--d:2.2s"><i>🕒</i><span>移動游標，回放那個週期</span></div><div class="ft card in" style="--d:2.8s"><i>📈</i><span>類比換算與斷線模擬</span></div></div></div>
+ <div class="wv card in" style="--d:1.0s"><svg viewBox="0 0 1550 176"><g class="rv" style="transform-box:view-box"><text x="0" y="36">Q_Ax1_Unlock</text><path d="M220 38 H337 V14 H1550"/><path class="f" d="M337 38 V14 H1550 V38 Z"/><text x="0" y="78">Q_Ax1_ServoOn</text><path d="M220 80 H572 V56 H1550"/><path class="f" d="M572 80 V56 H1550 V80 Z"/><text x="0" y="120">Q_Ax1_BrakeRel</text><path d="M220 122 H807 V98 H1550"/><path class="f" d="M807 122 V98 H1550 V122 Z"/><text x="0" y="162">Q_Ax1_Up</text><path d="M220 164 H1041 V140 H1550"/><path class="f" d="M1041 164 V140 H1550 V164 Z"/></g><line class="cur" x1="220" y1="2" x2="220" y2="174"/></svg></div>
+ <div class="note in" style="--d:1.8s">機架為自行建模的示意外觀，非原廠圖片</div>
+<!-- ▲▲ 本景內容 ▲▲ -->
+</div>
+<div class="mark">DOF Lab<b>.</b> · doflab.cc</div>
+<div class="vig" style="z-index:3"></div>
+</body></html>

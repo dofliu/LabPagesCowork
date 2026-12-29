@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- doflab.cc 專案動畫 · PLC ST Auto（控制盤配色版；規則同 scene_template.html） -->
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>控制規格</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0c1214}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#eef5f1;position:relative}
+/* 本片配色：控制盤石墨 + 燈號綠 + 琥珀（系列色的燒赭保留在浮水印） */
+:root{--rust:#d2602f;--gold:#ffbe5c;--led:#5dff8a;--blue:#74baff;--forest:#5f9e86}
+.bg{position:absolute;inset:0;background:radial-gradient(1200px 760px at 20% 12%,rgba(93,255,138,.10),transparent 62%),radial-gradient(1100px 760px at 84% 88%,rgba(255,190,92,.11),transparent 60%),linear-gradient(160deg,#1a2427 0%,#0f1618 56%,#090d0f 100%)}
+.grid{position:absolute;inset:0;opacity:.06;background-image:linear-gradient(rgba(200,235,220,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(200,235,220,.6) 1px,transparent 1px);background-size:64px 64px}
+.vig{position:absolute;inset:0;background:radial-gradient(1600px 1000px at 50% 46%,transparent 58%,rgba(0,0,0,.5) 100%);pointer-events:none}
+.mark{position:absolute;left:64px;bottom:40px;z-index:4;font-size:26px;font-weight:700;letter-spacing:.08em;color:rgba(238,245,241,.55)}
+.mark b{color:var(--rust)}
+/* ── 鏡頭慢推（--dur 設成本景秒數） ── */
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ --dur:7s;animation:cam var(--dur) ease-in-out both}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.05)}}
+/* ── 字體系統 ── */
+.kicker{font-size:30px;font-weight:700;letter-spacing:.5em;text-indent:.5em;color:var(--gold);text-transform:uppercase}
+.h1{font-size:112px;font-weight:900;line-height:1.14;text-align:center;letter-spacing:.01em;
+ background:linear-gradient(100deg,#fff8ec 18%,#f0c98a 52%,#e58a5c 84%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 8px 40px rgba(210,96,47,.22))}
+.sub{font-size:40px;font-weight:400;color:rgba(246,239,227,.8);text-align:center;line-height:1.6}
+.accent{color:var(--gold);font-weight:700}
+/* ── 元件 ── */
+.chip{display:inline-flex;align-items:center;gap:16px;padding:20px 38px;border-radius:999px;font-size:36px;font-weight:700;white-space:nowrap;
+ background:rgba(40,31,23,.85);border:1.5px solid rgba(217,173,91,.28);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.card{background:linear-gradient(165deg,rgba(44,34,25,.94),rgba(24,19,14,.95));border:1.5px solid rgba(217,173,91,.22);
+ border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.badge{display:inline-block;padding:12px 26px;border-radius:12px;font-size:28px;font-weight:700;white-space:nowrap;
+ background:rgba(210,96,47,.15);border:1.5px solid rgba(210,96,47,.5);color:#f3a57e}
+.badge.g{background:rgba(95,158,134,.15);border-color:rgba(95,158,134,.5);color:#9fd6c1}
+/* ── 真實素材版位 ── */
+.shot{width:1400px;max-height:760px;border-radius:22px;overflow:hidden;background:#100c09;
+ border:1.5px solid rgba(217,173,91,.25);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.shot img{display:block;width:100%;height:auto}
+.frame{width:480px;height:480px;border-radius:26px;overflow:hidden;background:#100c09;border:1.5px solid rgba(217,173,91,.22);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.logo{height:130px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+.hero-img{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);opacity:.36;filter:saturate(.8) contrast(.95)}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;--scrim:.78;
+ background:radial-gradient(1400px 900px at 50% 46%,rgba(13,10,7,calc(var(--scrim)*.55)),transparent 70%),
+ linear-gradient(180deg,rgba(21,17,13,calc(var(--scrim)*.9)),rgba(13,10,7,var(--scrim)))}
+/* ── 進場動畫工具類（--d 控延遲；注意：結尾 transform 會蓋掉 translate 置中） ── */
+.in{opacity:0;animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .8s cubic-bezier(.2,1.4,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+.glow{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 18px rgba(210,96,47,.25))}50%{filter:drop-shadow(0 0 42px rgba(210,96,47,.55))}}
+.in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
+.pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
+.h1{background:linear-gradient(100deg,#ffffff 14%,#bff5cf 52%,#ffbe5c 92%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 8px 36px rgba(93,255,138,.16))}
+.sub{color:rgba(238,245,241,.84)}
+.chip{background:rgba(24,34,37,.9);border-color:rgba(93,255,138,.32)}
+.card{background:linear-gradient(165deg,rgba(33,45,49,.96),rgba(17,24,27,.97));border-color:rgba(160,210,190,.22)}
+.badge{background:rgba(255,190,92,.14);border-color:rgba(255,190,92,.55);color:#ffd08a}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 18px rgba(93,255,138,.18))}50%{filter:drop-shadow(0 0 40px rgba(93,255,138,.42))}}
+.mono{font-family:"DejaVu Sans Mono","Noto Sans Mono CJK TC",monospace}
+/* 機架：熄燈底圖 + 亮燈圖逐區顯示（座標以 1624×669 原圖計） */
+.rack{position:relative;width:1624px;height:669px;transform-origin:0 0}
+.rack img{position:absolute;left:0;top:0;width:1624px;height:669px;display:block}
+.rack .on{opacity:0;animation:lit .18s linear forwards;animation-delay:var(--l)}
+@keyframes lit{to{opacity:1}}
+.rackbox{overflow:hidden;border-radius:18px;box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 0 1.5px rgba(160,210,190,.25)}
+/* ▼▼ 本景專屬 CSS ▼▼ */
+.flow{display:flex;align-items:center;margin-top:34px}
+.fs{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:700;white-space:nowrap;padding:12px 22px 12px 14px;border-radius:999px;border:1.5px solid rgba(160,210,190,.25);color:rgba(238,245,241,.45);animation:step .4s forwards;animation-delay:var(--d)}
+.fs b{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(160,210,190,.16)}
+@keyframes step{to{color:#eafff0;border-color:rgba(93,255,138,.7);background:rgba(93,255,138,.12)}}
+.flow .ln{width:34px;height:3px;background:rgba(93,255,138,.55);transform-origin:left;animation:gx .3s both;animation-delay:var(--d)}@keyframes gx{from{transform:scaleX(0)}}
+.cols>.card:first-child{width:430px}.cols{display:flex;gap:28px;margin-top:38px;align-items:stretch}
+.card{padding:30px 34px}.card h3{font-size:30px;font-weight:900;margin-bottom:18px;white-space:nowrap}
+.req{width:auto;font-size:27px;line-height:1.75;color:rgba(238,245,241,.82)}.req mark{background:rgba(255,190,92,.22);color:#ffd894;border-radius:6px;padding:0 6px}
+.qa{width:500px}.q{font-size:26px;line-height:1.5;padding:14px 20px;border-radius:18px 18px 18px 4px;background:rgba(116,186,255,.14);border:1.5px solid rgba(116,186,255,.4);margin-bottom:12px}
+.a{font-size:26px;line-height:1.5;padding:12px 20px;border-radius:18px 18px 4px 18px;background:rgba(93,255,138,.13);border:1.5px solid rgba(93,255,138,.42);margin:0 0 18px auto;width:fit-content;font-weight:700}
+.spec{width:620px}.tr{display:flex;align-items:center;gap:14px;height:66px;border-bottom:1.5px solid rgba(160,210,190,.15);font-size:26px}
+.tr>span{width:180px;white-space:nowrap}.v{position:relative;flex:1;height:40px;font-weight:900;white-space:nowrap}
+.v em,.v strong{position:absolute;left:0;top:0;font-style:normal;line-height:40px}
+.v em{color:#ffbe5c;padding:0 14px;border-radius:8px;background:rgba(255,190,92,.16);animation:out .25s forwards;animation-delay:var(--o)}
+.v strong{color:#a9f7bf;opacity:0;font-size:26px;animation:show .3s forwards;animation-delay:var(--o)}
+.tr small{font-size:20px;color:rgba(238,245,241,.55);opacity:0;animation:show .3s forwards;animation-delay:var(--o);white-space:nowrap}
+@keyframes out{to{opacity:0}}@keyframes show{to{opacity:1}}
+.sign{margin-top:20px;display:inline-block;font-size:26px;font-weight:900;color:#0c1214;background:#5dff8a;padding:8px 22px;border-radius:10px}
+/* ▲▲ 本景專屬 CSS ▲▲ */
+</style></head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+
+<div class="stage" style="z-index:2;--dur:6.5s">
+<!-- ▼▼ 本景內容 ▼▼ -->
+ <div class="kicker in" style="--d:.1s">最新功能 · AI 規格訪談</div>
+ <div class="h1 in" style="--d:.25s;font-size:84px;margin-top:12px">AI 只提問，不替人填數字</div>
+ <div class="flow"><div class="fs" style="--d:0.80s"><b>1</b>需求文字</div><i class="ln" style="--d:1.37s"></i><div class="fs" style="--d:1.42s"><b>2</b>AI 草稿</div><i class="ln" style="--d:1.99s"></i><div class="fs" style="--d:2.04s"><b>3</b>逐題回答</div><i class="ln" style="--d:2.61s"></i><div class="fs" style="--d:2.66s"><b>4</b>完整度</div><i class="ln" style="--d:3.23s"></i><div class="fs" style="--d:3.28s"><b>5</b>人工簽核</div><i class="ln" style="--d:3.85s"></i><div class="fs" style="--d:3.90s"><b>6</b>產生 ST</div></div>
+ <div class="cols">
+  <div class="card in" style="--d:.9s"><h3>📝 客戶需求</h3><div class="req">冷卻水泵<mark>一用一備</mark>，水溫高於 <mark>32 °C</mark> 啟動風扇；<mark>液位過低</mark>不得啟動；泵浦啟動後<mark>未建立壓力</mark>要停泵；按下<mark>急停</mark>全部停止。</div></div>
+  <div class="card qa in" style="--d:1.4s"><h3>❓ 待確認問題</h3>
+   <div class="q in" style="--d:1.8s">停止鈕是 NO 還是 NC？斷線時讀到什麼？</div><div class="a in" style="--d:2.6s">NC，斷線讀到 FALSE</div>
+   <div class="q in" style="--d:3.0s">低液位設定值是多少？</div><div class="a in" style="--d:3.4s">20 %</div></div>
+  <div class="card spec in" style="--d:1.9s"><h3>📋 控制規格（示意）</h3><div class="tr"><span>停止鈕極性</span><div class="v"><em style="--o:3.1s">TBD</em><strong style="--o:3.1s">NC，斷線＝停</strong></div><small style="--o:3.1s">來源 使用者</small></div><div class="tr"><span>風扇啟動溫度</span><div class="v"><em style="--o:3.4s">TBD</em><strong style="--o:3.4s">32 °C</strong></div><small style="--o:3.4s">來源 需求</small></div><div class="tr"><span>低液位</span><div class="v"><em style="--o:3.7s">TBD</em><strong style="--o:3.7s">20 %</strong></div><small style="--o:3.7s">來源 使用者</small></div><div class="tr"><span>失壓逾時</span><div class="v"><em style="--o:4.0s">TBD</em><strong style="--o:4.0s">90 s</strong></div><small style="--o:4.0s">來源 使用者</small></div><div class="sign pop" style="--d:4.5s">✔ 人工簽核，再產生程式</div></div>
+ </div>
+<!-- ▲▲ 本景內容 ▲▲ -->
+</div>
+<div class="mark">DOF Lab<b>.</b> · doflab.cc</div>
+<div class="vig" style="z-index:3"></div>
+</body></html>
