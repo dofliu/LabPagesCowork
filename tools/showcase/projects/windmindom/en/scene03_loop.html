@@ -3,7 +3,7 @@
      規則：1920×1080 固定；動畫從頁面載入 t=0 起算；禁止外連資源（file:// 離線渲染）。
      本地圖片放同層 assets/，用相對路徑 <img src="assets/shot_01.png">。
      每景只改 <title>、.stage 的 --dur、以及 <div class="stage"> 內的內容。 -->
-<html lang="en"><head><meta charset="utf-8"><title>Outputs</title>
+<html lang="en"><head><meta charset="utf-8"><title>O&M Loop</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#15110d}
@@ -66,24 +66,33 @@ body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft Jhen
 .in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 .pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 /* ▼▼ 本景專屬 CSS ▼▼ */
-.cards{display:grid;grid-template-columns:repeat(2,700px);gap:34px;margin-top:50px}
-.oc{display:flex;gap:30px;align-items:center;padding:34px 40px;height:200px}
-.oc .ic{font-size:76px;width:100px;text-align:center}
-.oc .t{font-size:40px;font-weight:800}
-.oc .s{font-size:27px;color:rgba(246,239,227,.7);margin-top:10px;line-height:1.45}
+.h1{padding-bottom:10px}
+/* 本片配色：夜藍底 */
+html,body{background:#0d141a}
+.bg{background:radial-gradient(1200px 800px at 22% 18%,rgba(70,130,160,.22),transparent 62%),radial-gradient(1100px 760px at 80% 84%,rgba(217,173,91,.13),transparent 60%),linear-gradient(160deg,#15242d 0%,#0f1a21 58%,#0a1015 100%)}
+.card{background:linear-gradient(165deg,rgba(27,43,53,.95),rgba(15,24,31,.96));border-color:rgba(140,190,210,.24)}
+.chip{background:rgba(24,39,48,.9)}
+.new{display:inline-flex;align-items:center;gap:14px;padding:10px 26px;border-radius:999px;font-size:28px;font-weight:800;white-space:nowrap;background:linear-gradient(90deg,#d2602f,#d9903f);color:#fff8ec}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{position:relative;width:1640px;height:700px;margin-top:16px}
+.ring>svg{position:absolute;inset:0}
+.prog{stroke-dasharray:100;stroke-dashoffset:100;animation:prog 4.2s linear .9s both}
+@keyframes prog{to{stroke-dashoffset:0}}
+.nd{position:absolute;width:350px;height:150px;display:flex;align-items:center;gap:20px;padding:0 24px}
+.nd .ic{font-size:56px;width:66px;text-align:center}.nd .t{font-size:33px;font-weight:900;white-space:nowrap}.nd .s{font-size:23px;color:rgba(246,239,227,.74);margin-top:4px;line-height:1.35}
+.mid{position:absolute;left:520px;top:215px;width:600px;text-align:center}
+.mid .b{font-size:46px;font-weight:900;color:var(--gold);line-height:1.25}.mid .c{font-size:29px;color:rgba(246,239,227,.82);margin-top:12px;line-height:1.5}
 /* ▲▲ 本景專屬 CSS ▲▲ */
 </style></head>
 <body>
 <div class="bg"></div><div class="aur a"></div><div class="aur b"></div><div class="grid"></div>
 <div class="stage" style="z-index:2;--dur:6.5s">
 <!-- ▼▼ 本景內容 ▼▼ -->
- <div class="kicker in" style="--d:.1s">WHAT YOU GET</div>
- <div class="h1 in" style="--d:.3s;font-size:80px;margin-top:14px">For Managers and Classrooms</div>
- <div class="cards">
-  <div class="oc card pop" style="--d:.7s"><div class="ic">💰</div><div><div class="t">Cost model</div><div class="s">LCOE, Monte Carlo,<br>20-year variation</div></div></div>
-  <div class="oc card pop" style="--d:1.0s"><div class="ic">📄</div><div><div class="t">Reports &amp; budget</div><div class="s">KPI summary,<br>one-click PDF</div></div></div>
-  <div class="oc card pop" style="--d:1.3s"><div class="ic">📱</div><div><div class="t">Field mobile page</div><div class="s">Enter an alarm code,<br>get the manual section</div></div></div>
-  <div class="oc card pop" style="--d:1.6s"><div class="ic">🎯</div><div><div class="t">Answer-keyed data</div><div class="s">Realistic fault data to<br>evaluate RAG assistants</div></div></div>
+ <div class="new in" style="--d:.1s">✨ NEW</div>
+ <div class="h1 in" style="--d:.25s;font-size:74px;margin-top:10px">From Fault to Fix, in One Loop</div>
+ <div class="ring"><svg viewBox="0 0 1640 700"><path d="M430 95 L1210 95 Q1465 95 1465 350 Q1465 605 1210 605 L430 605 Q175 605 175 350 Q175 95 430 95Z" fill="none" stroke="rgba(246,239,227,.14)" stroke-width="8"/><path class="prog" pathLength="100" d="M430 95 L1210 95 Q1465 95 1465 350 Q1465 605 1210 605 L430 605 Q175 605 175 350 Q175 95 430 95Z" fill="none" stroke="#d9ad5b" stroke-width="8" stroke-linecap="round"/></svg>
+  <div class="nd card pop" style="left:255px;top:20px;--d:0.80s"><div class="ic">🎲</div><div><div class="t">Faults occur</div><div class="s">by chance and wear</div></div></div><div class="nd card pop" style="left:1035px;top:20px;--d:1.48s"><div class="ic">🚨</div><div><div class="t">Turbine trips</div><div class="s">PLC protection acts</div></div></div><div class="nd card pop" style="left:1290px;top:275px;--d:2.16s"><div class="ic">📝</div><div><div class="t">Work order</div><div class="s">opened, with briefing</div></div></div><div class="nd card pop" style="left:1035px;top:530px;--d:2.84s"><div class="ic">🧰</div><div><div class="t">Crew steps in</div><div class="s">in service mode</div></div></div><div class="nd card pop" style="left:255px;top:530px;--d:3.52s"><div class="ic">✅</div><div><div class="t">Repaired</div><div class="s">when work is done</div></div></div><div class="nd card pop" style="left:0px;top:275px;--d:4.20s"><div class="ic">📊</div><div><div class="t">Availability</div><div class="s">and revenue updated</div></div></div>
+  <div class="mid in" style="--d:1.2s"><div class="b">The clock keeps running</div><div class="c">Faults, crew and inspection plans<br>are all set on the Operations page</div></div>
  </div>
 <!-- ▲▲ 本景內容 ▲▲ -->
 </div>

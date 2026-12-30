@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- doflab.cc 專案動畫 · 場景模板（品牌版：暖墨底 + 燒赭/暖金/深林綠）
+     規則：1920×1080 固定；動畫從頁面載入 t=0 起算；禁止外連資源（file:// 離線渲染）。
+     本地圖片放同層 assets/，用相對路徑 <img src="assets/shot_01.png">。
+     每景只改 <title>、.stage 的 --dur、以及 <div class="stage"> 內的內容。 -->
+<html lang="en"><head><meta charset="utf-8"><title>3D Farm</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#15110d}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#f6efe3;position:relative}
+/* 品牌色 */
+:root{--paper:#faf6ef;--rust:#d2602f;--rust-deep:#b4451f;--gold:#d9ad5b;--forest:#5f9e86;--ink:#15110d}
+/* ── 背景：暖墨底 + 燒赭/暖金光暈 + 紙紋格線 + 暗角 ── */
+.bg{position:absolute;inset:0;background:
+ radial-gradient(1200px 800px at 22% 18%,rgba(210,96,47,.17),transparent 62%),
+ radial-gradient(1100px 760px at 80% 84%,rgba(217,173,91,.14),transparent 60%),
+ linear-gradient(160deg,#241c15 0%,#15110d 58%,#0d0a07 100%)}
+.aur{position:absolute;width:1500px;height:1500px;border-radius:50%;filter:blur(90px);opacity:.45;mix-blend-mode:screen}
+.aur.a{background:radial-gradient(circle,rgba(210,96,47,.30),transparent 62%);left:-460px;top:-560px;animation:drift1 22s ease-in-out infinite alternate}
+.aur.b{background:radial-gradient(circle,rgba(95,158,134,.26),transparent 62%);right:-520px;bottom:-620px;animation:drift2 26s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-130px,-80px) scale(1.08)}}
+.vig{position:absolute;inset:0;background:radial-gradient(1600px 1000px at 50% 46%,transparent 58%,rgba(0,0,0,.5) 100%);pointer-events:none}
+.grid{position:absolute;inset:0;opacity:.045;background-image:linear-gradient(rgba(246,239,227,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(246,239,227,.5) 1px,transparent 1px);background-size:64px 64px}
+/* 左下品牌浮水印（每景都在，維持系列感） */
+.mark{position:absolute;left:64px;bottom:48px;z-index:4;font-size:26px;font-weight:700;letter-spacing:.08em;color:rgba(246,239,227,.55)}
+.mark b{color:var(--rust)}
+/* ── 鏡頭慢推（--dur 設成本景秒數） ── */
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ --dur:7s;animation:cam var(--dur) ease-in-out both}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.05)}}
+/* ── 字體系統 ── */
+.kicker{font-size:30px;font-weight:700;letter-spacing:.5em;text-indent:.5em;color:var(--gold);text-transform:uppercase}
+.h1{font-size:112px;font-weight:900;line-height:1.14;text-align:center;letter-spacing:.01em;
+ background:linear-gradient(100deg,#fff8ec 18%,#f0c98a 52%,#e58a5c 84%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 8px 40px rgba(210,96,47,.22))}
+.sub{font-size:40px;font-weight:400;color:rgba(246,239,227,.8);text-align:center;line-height:1.6}
+.accent{color:var(--gold);font-weight:700}
+/* ── 元件 ── */
+.chip{display:inline-flex;align-items:center;gap:16px;padding:20px 38px;border-radius:999px;font-size:36px;font-weight:700;white-space:nowrap;
+ background:rgba(40,31,23,.85);border:1.5px solid rgba(217,173,91,.28);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.card{background:linear-gradient(165deg,rgba(44,34,25,.94),rgba(24,19,14,.95));border:1.5px solid rgba(217,173,91,.22);
+ border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.badge{display:inline-block;padding:12px 26px;border-radius:12px;font-size:28px;font-weight:700;white-space:nowrap;
+ background:rgba(210,96,47,.15);border:1.5px solid rgba(210,96,47,.5);color:#f3a57e}
+.badge.g{background:rgba(95,158,134,.15);border-color:rgba(95,158,134,.5);color:#9fd6c1}
+/* ── 真實素材版位 ── */
+.shot{width:1400px;max-height:760px;border-radius:22px;overflow:hidden;background:#100c09;
+ border:1.5px solid rgba(217,173,91,.25);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.shot img{display:block;width:100%;height:auto}
+.frame{width:480px;height:480px;border-radius:26px;overflow:hidden;background:#100c09;border:1.5px solid rgba(217,173,91,.22);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.logo{height:130px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+.hero-img{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);opacity:.36;filter:saturate(.8) contrast(.95)}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;--scrim:.78;
+ background:radial-gradient(1400px 900px at 50% 46%,rgba(13,10,7,calc(var(--scrim)*.55)),transparent 70%),
+ linear-gradient(180deg,rgba(21,17,13,calc(var(--scrim)*.9)),rgba(13,10,7,var(--scrim)))}
+/* ── 進場動畫工具類（--d 控延遲；注意：結尾 transform 會蓋掉 translate 置中） ── */
+.in{opacity:0;animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .8s cubic-bezier(.2,1.4,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+.glow{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 18px rgba(210,96,47,.25))}50%{filter:drop-shadow(0 0 42px rgba(210,96,47,.55))}}
+.in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
+.pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
+/* ▼▼ 本景專屬 CSS ▼▼ */
+.h1{padding-bottom:10px}
+/* 本片配色：夜藍底 */
+html,body{background:#0d141a}
+.bg{background:radial-gradient(1200px 800px at 22% 18%,rgba(70,130,160,.22),transparent 62%),radial-gradient(1100px 760px at 80% 84%,rgba(217,173,91,.13),transparent 60%),linear-gradient(160deg,#15242d 0%,#0f1a21 58%,#0a1015 100%)}
+.card{background:linear-gradient(165deg,rgba(27,43,53,.95),rgba(15,24,31,.96));border-color:rgba(140,190,210,.24)}
+.chip{background:rgba(24,39,48,.9)}
+.new{display:inline-flex;align-items:center;gap:14px;padding:10px 26px;border-radius:999px;font-size:28px;font-weight:800;white-space:nowrap;background:linear-gradient(90deg,#d2602f,#d9903f);color:#fff8ec}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wrap{display:flex;gap:36px;margin-top:34px;align-items:stretch}
+.view{position:relative;width:1180px;height:640px;overflow:hidden;padding:0}
+.view svg{position:absolute;inset:0}
+.legend{position:absolute;left:28px;top:24px;display:flex;gap:26px;font-size:24px;font-weight:700;color:rgba(246,239,227,.88)}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:10px;vertical-align:-1px}
+.demo{position:absolute;right:26px;bottom:20px;font-size:22px;color:rgba(246,239,227,.6)}
+.halo{animation:halo 6.5s linear both}
+@keyframes halo{0%,24%{fill:#4fb58c}26%,50%{fill:#e2553a}52%,76%{fill:#4b93e0}78%,100%{fill:#4fb58c}}
+.hrot{animation:hrot 6.5s linear both}
+@keyframes hrot{0%{transform:rotate(0)}24%{transform:rotate(190deg)}30%{transform:rotate(215deg)}78%{transform:rotate(215deg)}84%{transform:rotate(240deg)}100%{transform:rotate(380deg)}}
+.van{animation:van 6.5s ease-in-out both}
+@keyframes van{0%,36%{transform:translate(1240px,590px)}54%,100%{transform:translate(740px,540px)}}
+.tag{position:absolute;left:738px;top:362px;width:200px;height:58px;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.tag b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;white-space:nowrap;color:#fff;opacity:0}
+.tag .a{background:#33805f;animation:ta 6.5s linear both}.tag .b{background:#c4432a;animation:tb 6.5s linear both}.tag .c{background:#2f6fb8;animation:tc 6.5s linear both}
+@keyframes ta{0%,24%{opacity:1}26%,76%{opacity:0}78%,100%{opacity:1}}
+@keyframes tb{0%,24%{opacity:0}26%,50%{opacity:1}52%,100%{opacity:0}}
+@keyframes tc{0%,50%{opacity:0}52%,76%{opacity:1}78%,100%{opacity:0}}
+.modes{display:flex;flex-direction:column;gap:22px;width:440px}
+.m{flex:1;padding:26px 30px;display:flex;flex-direction:column;justify-content:center}
+.m .t{font-size:38px;font-weight:900}.m .s{font-size:26px;line-height:1.45;color:rgba(246,239,227,.78);margin-top:8px}
+.m.on{border-color:rgba(217,173,91,.85);box-shadow:0 0 40px rgba(217,173,91,.18)}
+/* ▲▲ 本景專屬 CSS ▲▲ */
+</style></head>
+<body>
+<div class="bg"></div><div class="aur a"></div><div class="aur b"></div><div class="grid"></div>
+<div class="stage" style="z-index:2;--dur:6.5s">
+<!-- ▼▼ 本景內容 ▼▼ -->
+ <div class="new in" style="--d:.1s">✨ NEW</div>
+ <div class="h1 in" style="--d:.25s;font-size:76px;margin-top:10px">See the Farm in 3D</div>
+ <div class="wrap">
+  <div class="view card in" style="--d:.45s"><svg viewBox="0 0 1180 640"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#274b54"/><stop offset="1" stop-color="#17343a"/></linearGradient></defs>
+   <rect width="1180" height="640" fill="#152a35"/><path d="M0 215 Q200 150 420 205 T820 190 T1180 200 V230 H0Z" fill="#20424b"/><rect y="215" width="1180" height="425" fill="url(#g)"/><line x1="130" y1="215" x2="-1310" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="176" y1="215" x2="-1120" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="222" y1="215" x2="-930" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="268" y1="215" x2="-740" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="314" y1="215" x2="-550" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="360" y1="215" x2="-360" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="406" y1="215" x2="-170" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="452" y1="215" x2="20" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="498" y1="215" x2="210" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="544" y1="215" x2="400" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="590" y1="215" x2="590" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="636" y1="215" x2="780" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="682" y1="215" x2="970" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="728" y1="215" x2="1160" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="774" y1="215" x2="1350" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="820" y1="215" x2="1540" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="866" y1="215" x2="1730" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="912" y1="215" x2="1920" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="958" y1="215" x2="2110" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="1004" y1="215" x2="2300" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="1050" y1="215" x2="2490" y2="640" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="0" x2="1180" y1="222" y2="222" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="0" x2="1180" y1="244" y2="244" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="0" x2="1180" y1="275" y2="275" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="0" x2="1180" y1="318" y2="318" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="0" x2="1180" y1="376" y2="376" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="0" x2="1180" y1="452" y2="452" stroke="#9fd6c1" stroke-opacity=".13"/><line x1="0" x2="1180" y1="550" y2="550" stroke="#9fd6c1" stroke-opacity=".13"/><ellipse cx="330" cy="262" rx="34.1" ry="10.450000000000001" fill="#4fb58c" opacity=".55"/><g transform="translate(330 262) scale(0.55)"><polygon points="-6,-206 6,-206 10,0 -10,0" fill="#dfe7ea"/><rect x="-14" y="-219" width="38" height="18" rx="7" fill="#f6efe3"/><g transform="translate(0 -210) rotate(0)"><g style="animation:spin 2.6s linear infinite"><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(0)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(120)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(240)"/><circle r="8" fill="#d2602f"/></g></g></g><ellipse cx="960" cy="285" rx="37.199999999999996" ry="11.4" fill="#4fb58c" opacity=".55"/><g transform="translate(960 285) scale(0.6)"><polygon points="-6,-206 6,-206 10,0 -10,0" fill="#dfe7ea"/><rect x="-14" y="-219" width="38" height="18" rx="7" fill="#f6efe3"/><g transform="translate(0 -210) rotate(37)"><g style="animation:spin 2.83s linear infinite"><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(0)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(120)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(240)"/><circle r="8" fill="#d2602f"/></g></g></g><ellipse cx="520" cy="290" rx="37.199999999999996" ry="11.4" fill="#4fb58c" opacity=".55"/><g transform="translate(520 290) scale(0.6)"><polygon points="-6,-206 6,-206 10,0 -10,0" fill="#dfe7ea"/><rect x="-14" y="-219" width="38" height="18" rx="7" fill="#f6efe3"/><g transform="translate(0 -210) rotate(74)"><g style="animation:spin 3.06s linear infinite"><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(0)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(120)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(240)"/><circle r="8" fill="#d2602f"/></g></g></g><ellipse cx="150" cy="300" rx="38.44" ry="11.78" fill="#4fb58c" opacity=".55"/><g transform="translate(150 300) scale(0.62)"><polygon points="-6,-206 6,-206 10,0 -10,0" fill="#dfe7ea"/><rect x="-14" y="-219" width="38" height="18" rx="7" fill="#f6efe3"/><g transform="translate(0 -210) rotate(111)"><g style="animation:spin 3.29s linear infinite"><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(0)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(120)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(240)"/><circle r="8" fill="#d2602f"/></g></g></g><ellipse cx="1100" cy="330" rx="42.160000000000004" ry="12.920000000000002" fill="#4fb58c" opacity=".55"/><g transform="translate(1100 330) scale(0.68)"><polygon points="-6,-206 6,-206 10,0 -10,0" fill="#dfe7ea"/><rect x="-14" y="-219" width="38" height="18" rx="7" fill="#f6efe3"/><g transform="translate(0 -210) rotate(148)"><g style="animation:spin 3.52s linear infinite"><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(0)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(120)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(240)"/><circle r="8" fill="#d2602f"/></g></g></g><ellipse cx="470" cy="420" rx="52.699999999999996" ry="16.15" fill="#4fb58c" opacity=".55"/><g transform="translate(470 420) scale(0.85)"><polygon points="-6,-206 6,-206 10,0 -10,0" fill="#dfe7ea"/><rect x="-14" y="-219" width="38" height="18" rx="7" fill="#f6efe3"/><g transform="translate(0 -210) rotate(185)"><g style="animation:spin 3.75s linear infinite"><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(0)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(120)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(240)"/><circle r="8" fill="#d2602f"/></g></g></g><ellipse cx="230" cy="470" rx="58.9" ry="18.05" fill="#4fb58c" opacity=".55"/><g transform="translate(230 470) scale(0.95)"><polygon points="-6,-206 6,-206 10,0 -10,0" fill="#dfe7ea"/><rect x="-14" y="-219" width="38" height="18" rx="7" fill="#f6efe3"/><g transform="translate(0 -210) rotate(222)"><g style="animation:spin 3.9800000000000004s linear infinite"><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(0)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(120)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(240)"/><circle r="8" fill="#d2602f"/></g></g></g><ellipse cx="990" cy="480" rx="60.76" ry="18.62" fill="#4fb58c" opacity=".55"/><g transform="translate(990 480) scale(0.98)"><polygon points="-6,-206 6,-206 10,0 -10,0" fill="#dfe7ea"/><rect x="-14" y="-219" width="38" height="18" rx="7" fill="#f6efe3"/><g transform="translate(0 -210) rotate(259)"><g style="animation:spin 4.21s linear infinite"><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(0)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(120)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(240)"/><circle r="8" fill="#d2602f"/></g></g></g><ellipse class="halo" cx="700" cy="520" rx="96" ry="29" opacity=".75"/><g transform="translate(700 520) scale(1.35)"><polygon points="-6,-206 6,-206 10,0 -10,0" fill="#dfe7ea"/><rect x="-14" y="-219" width="38" height="18" rx="7" fill="#f6efe3"/><g transform="translate(0 -210) rotate(0)"><g class="hrot"><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(0)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(120)"/><path d="M0 0 L-9 -100 Q0 -112 7 -100 Z" fill="#faf6ef" transform="rotate(240)"/><circle r="8" fill="#d2602f"/></g></g></g><g class="van"><rect x="0" y="-44" width="78" height="36" rx="7" fill="#f6efe3"/><path d="M78 -36 h16 l14 16 v12 h-30z" fill="#d9ad5b"/><circle cx="20" cy="-6" r="10" fill="#0d141a" stroke="#cfd8dc" stroke-width="4"/><circle cx="86" cy="-6" r="10" fill="#0d141a" stroke="#cfd8dc" stroke-width="4"/></g></svg>
+   <div class="legend"><span><i style="background:#4fb58c"></i>Producing</span><span><i style="background:#e2553a"></i>Fault stop</span><span><i style="background:#4b93e0"></i>In repair</span></div>
+   <div class="tag"><b class="a">Producing</b><b class="b">Fault stop</b><b class="c">In repair</b></div>
+   <div class="demo">Illustration</div></div>
+  <div class="modes">
+   <div class="m card in" style="--d:.8s"><div class="t">🏗️ Development</div><div class="s">Construction steps and task stages</div></div>
+   <div class="m card on in" style="--d:1.0s"><div class="t">🛰️ Operations</div><div class="s">Click a turbine for readings, alarms, orders</div></div>
+   <div class="m card in" style="--d:1.2s"><div class="t">🌬️ Research</div><div class="s">Wake studies with sample wind data</div></div>
+  </div>
+ </div>
+<!-- ▲▲ 本景內容 ▲▲ -->
+</div>
+<div class="mark">DOF Lab<b>.</b> · doflab.cc</div>
+<div class="vig" style="z-index:3"></div>
+</body></html>

@@ -3,7 +3,7 @@
      規則：1920×1080 固定；動畫從頁面載入 t=0 起算；禁止外連資源（file:// 離線渲染）。
      本地圖片放同層 assets/，用相對路徑 <img src="assets/shot_01.png">。
      每景只改 <title>、.stage 的 --dur、以及 <div class="stage"> 內的內容。 -->
-<html lang="zh-Hant"><head><meta charset="utf-8"><title>Workflow</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>O&M Loop</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#15110d}
@@ -66,26 +66,34 @@ body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft Jhen
 .in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 .pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 /* ▼▼ 本景專屬 CSS ▼▼ */
-.pipe{display:flex;align-items:center;margin-top:70px}
-.st{width:220px;height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
- opacity:0;animation:lit .7s ease-out both;animation-delay:var(--d)}
-@keyframes lit{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none;border-color:rgba(217,173,91,.75)}}
-.st .ic{font-size:64px}.st .t{font-size:32px;font-weight:800;white-space:nowrap}
-.st .s{font-size:22px;color:rgba(246,239,227,.6);white-space:nowrap}
-.ln{width:52px;height:6px;background:rgba(246,239,227,.12);border-radius:3px;overflow:hidden}
-.ln i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rust),var(--gold));animation:fill .4s ease-out both;animation-delay:var(--d)}
-@keyframes fill{to{width:100%}}
-.note{margin-top:56px;font-size:34px;color:rgba(246,239,227,.8)}
+.h1{padding-bottom:10px}
+/* 本片配色：夜藍底 */
+html,body{background:#0d141a}
+.bg{background:radial-gradient(1200px 800px at 22% 18%,rgba(70,130,160,.22),transparent 62%),radial-gradient(1100px 760px at 80% 84%,rgba(217,173,91,.13),transparent 60%),linear-gradient(160deg,#15242d 0%,#0f1a21 58%,#0a1015 100%)}
+.card{background:linear-gradient(165deg,rgba(27,43,53,.95),rgba(15,24,31,.96));border-color:rgba(140,190,210,.24)}
+.chip{background:rgba(24,39,48,.9)}
+.new{display:inline-flex;align-items:center;gap:14px;padding:10px 26px;border-radius:999px;font-size:28px;font-weight:800;white-space:nowrap;background:linear-gradient(90deg,#d2602f,#d9903f);color:#fff8ec}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{position:relative;width:1640px;height:700px;margin-top:16px}
+.ring>svg{position:absolute;inset:0}
+.prog{stroke-dasharray:100;stroke-dashoffset:100;animation:prog 4.2s linear .9s both}
+@keyframes prog{to{stroke-dashoffset:0}}
+.nd{position:absolute;width:350px;height:150px;display:flex;align-items:center;gap:20px;padding:0 24px}
+.nd .ic{font-size:56px;width:66px;text-align:center}.nd .t{font-size:33px;font-weight:900;white-space:nowrap}.nd .s{font-size:23px;color:rgba(246,239,227,.74);margin-top:4px;line-height:1.35}
+.mid{position:absolute;left:520px;top:215px;width:600px;text-align:center}
+.mid .b{font-size:46px;font-weight:900;color:var(--gold);line-height:1.25}.mid .c{font-size:29px;color:rgba(246,239,227,.82);margin-top:12px;line-height:1.5}
 /* ▲▲ 本景專屬 CSS ▲▲ */
 </style></head>
 <body>
 <div class="bg"></div><div class="aur a"></div><div class="aur b"></div><div class="grid"></div>
 <div class="stage" style="z-index:2;--dur:6.5s">
 <!-- ▼▼ 本景內容 ▼▼ -->
- <div class="kicker in" style="--d:.1s">ALARM TO CLOSE-OUT</div>
- <div class="h1 in" style="--d:.3s;font-size:86px;margin-top:14px">從警報到結案一條龍</div>
- <div class="pipe"><div class="st card" style="--d:0.80s"><div class="ic">🚨</div><div class="t">警報觸發</div><div class="s">PLC 保護層</div></div><div class="ln"><i style="--d:1.10s"></i></div><div class="st card" style="--d:1.30s"><div class="ic">📖</div><div class="t">查手冊</div><div class="s">警報碼對段落</div></div><div class="ln"><i style="--d:1.60s"></i></div><div class="st card" style="--d:1.80s"><div class="ic">📝</div><div class="t">建立工單</div><div class="s">指派現場</div></div><div class="ln"><i style="--d:2.10s"></i></div><div class="st card" style="--d:2.30s"><div class="ic">✅</div><div class="t">多階簽核</div><div class="s">班長→主管</div></div><div class="ln"><i style="--d:2.60s"></i></div><div class="st card" style="--d:2.80s"><div class="ic">📦</div><div class="t">領料派工</div><div class="s">庫存同步扣帳</div></div><div class="ln"><i style="--d:3.10s"></i></div><div class="st card" style="--d:3.30s"><div class="ic">🏁</div><div class="t">結案</div><div class="s">紀錄入報表</div></div></div>
- <div class="note in" style="--d:3.7s">管理層用桌機簽核，<span class="accent">現場工程師用手機查詢</span></div>
+ <div class="new in" style="--d:.1s">✨ 最新功能</div>
+ <div class="h1 in" style="--d:.25s;font-size:80px;margin-top:10px">從故障到修好，自成閉環</div>
+ <div class="ring"><svg viewBox="0 0 1640 700"><path d="M430 95 L1210 95 Q1465 95 1465 350 Q1465 605 1210 605 L430 605 Q175 605 175 350 Q175 95 430 95Z" fill="none" stroke="rgba(246,239,227,.14)" stroke-width="8"/><path class="prog" pathLength="100" d="M430 95 L1210 95 Q1465 95 1465 350 Q1465 605 1210 605 L430 605 Q175 605 175 350 Q175 95 430 95Z" fill="none" stroke="#d9ad5b" stroke-width="8" stroke-linecap="round"/></svg>
+  <div class="nd card pop" style="left:255px;top:20px;--d:0.80s"><div class="ic">🎲</div><div><div class="t">故障自己發生</div><div class="s">依機率與零件耗損</div></div></div><div class="nd card pop" style="left:1035px;top:20px;--d:1.48s"><div class="ic">🚨</div><div><div class="t">機組跳機</div><div class="s">PLC 保護層動作</div></div></div><div class="nd card pop" style="left:1290px;top:275px;--d:2.16s"><div class="ic">📝</div><div><div class="t">自動開工單</div><div class="s">附出發前準備卡</div></div></div><div class="nd card pop" style="left:1035px;top:530px;--d:2.84s"><div class="ic">🧰</div><div><div class="t">維修班接手</div><div class="s">機組進入維修模式</div></div></div><div class="nd card pop" style="left:255px;top:530px;--d:3.52s"><div class="ic">✅</div><div><div class="t">完工才修復</div><div class="s">機組恢復發電</div></div></div><div class="nd card pop" style="left:0px;top:275px;--d:4.20s"><div class="ic">📊</div><div><div class="t">算進可用率</div><div class="s">收支一起更新</div></div></div>
+  <div class="mid in" style="--d:1.2s"><div class="b">風場時鐘持續走</div><div class="c">故障、維修班、定檢計畫<br>都能在「營運」頁設定</div></div>
+ </div>
 <!-- ▲▲ 本景內容 ▲▲ -->
 </div>
 <div class="mark">DOF Lab<b>.</b> · doflab.cc</div>

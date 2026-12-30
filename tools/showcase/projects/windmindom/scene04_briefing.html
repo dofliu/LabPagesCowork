@@ -3,7 +3,7 @@
      規則：1920×1080 固定；動畫從頁面載入 t=0 起算；禁止外連資源（file:// 離線渲染）。
      本地圖片放同層 assets/，用相對路徑 <img src="assets/shot_01.png">。
      每景只改 <title>、.stage 的 --dur、以及 <div class="stage"> 內的內容。 -->
-<html lang="en"><head><meta charset="utf-8"><title>Monitoring</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>Briefing Card</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#15110d}
@@ -66,32 +66,48 @@ body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft Jhen
 .in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 .pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 /* ▼▼ 本景專屬 CSS ▼▼ */
-.wrap{display:flex;gap:56px;align-items:center;margin-top:44px}
-.farm{display:grid;grid-template-columns:repeat(7,112px);gap:16px;padding:30px}
-.tile{height:112px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;
- background:rgba(95,158,134,.14);border:1.5px solid rgba(95,158,134,.5);font-size:22px;font-weight:700;color:#9fd6c1}
-.tile i{font-style:normal;font-size:40px;line-height:1}
-.tile.al{animation:alarm 1s ease-in-out 2.4s infinite;}
-@keyframes alarm{0%,100%{background:rgba(95,158,134,.14);border-color:rgba(95,158,134,.5);color:#9fd6c1}
- 50%{background:rgba(210,96,47,.45);border-color:#e58a5c;color:#fff1e6;box-shadow:0 0 40px rgba(210,96,47,.6)}}
-.facts{display:flex;flex-direction:column;gap:22px;width:560px}
-.fact{padding:26px 32px}
-.fact .n{font-size:58px;font-weight:900;color:var(--gold);line-height:1}
-.fact .l{font-size:30px;color:rgba(246,239,227,.85);margin-top:8px}
+.h1{padding-bottom:10px}
+/* 本片配色：夜藍底 */
+html,body{background:#0d141a}
+.bg{background:radial-gradient(1200px 800px at 22% 18%,rgba(70,130,160,.22),transparent 62%),radial-gradient(1100px 760px at 80% 84%,rgba(217,173,91,.13),transparent 60%),linear-gradient(160deg,#15242d 0%,#0f1a21 58%,#0a1015 100%)}
+.card{background:linear-gradient(165deg,rgba(27,43,53,.95),rgba(15,24,31,.96));border-color:rgba(140,190,210,.24)}
+.chip{background:rgba(24,39,48,.9)}
+.new{display:inline-flex;align-items:center;gap:14px;padding:10px 26px;border-radius:999px;font-size:28px;font-weight:800;white-space:nowrap;background:linear-gradient(90deg,#d2602f,#d9903f);color:#fff8ec}
+.wrap{display:flex;gap:44px;margin-top:34px;align-items:stretch}
+.bc{width:900px;padding:30px 38px}
+.bh{display:flex;justify-content:space-between;align-items:center;font-size:34px;font-weight:900;padding-bottom:18px;border-bottom:2px solid rgba(140,190,210,.25)}
+.bh span{font-size:22px;font-weight:500;color:rgba(246,239,227,.6)}
+.r{display:flex;align-items:center;gap:22px;height:92px;border-bottom:1px solid rgba(140,190,210,.14)}
+.r:last-child{border:0}
+.r .ic{font-size:40px;width:54px;text-align:center}.r .t{font-size:29px;font-weight:800;width:255px;white-space:nowrap}.r .s{font-size:25px;color:rgba(246,239,227,.78);white-space:nowrap}
+.sg{flex:1;display:flex;flex-direction:column;gap:9px}
+.sg div{display:flex;align-items:center;gap:14px;font-size:21px;color:rgba(246,239,227,.8);white-space:nowrap}
+.sg em{font-style:normal;width:132px}.sg i{display:block;height:15px;border-radius:8px;animation:gw .9s ease-out both 2.1s}
+@keyframes gw{from{width:0}}
+.rt{width:640px;display:flex;flex-direction:column;gap:30px}
+.pr{padding:32px 36px}.pr .b{font-size:46px;font-weight:900;line-height:1.3;color:var(--gold)}.pr .c{font-size:27px;color:rgba(246,239,227,.8);margin-top:10px;line-height:1.5}
+.ins{flex:1;padding:28px 36px;position:relative}.ins .h{font-size:34px;font-weight:900}.ins .c{font-size:25px;color:rgba(246,239,227,.76);margin-top:4px}
+.ls{position:relative;height:216px;margin-top:20px}
+.it{position:absolute;left:0;right:0;height:62px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:27px;font-weight:700;background:rgba(140,190,210,.12);white-space:nowrap}
+.it.x{top:0;background:rgba(210,96,47,.32);border:1.5px solid #e58a5c;animation:up 1s cubic-bezier(.4,0,.2,1) 3.2s both}
+@keyframes up{from{transform:translateY(152px)}to{transform:none}}
+.it.y{top:76px;animation:dn 1s cubic-bezier(.4,0,.2,1) 3.2s both}.it.z{top:152px;animation:dn 1s cubic-bezier(.4,0,.2,1) 3.2s both}
+@keyframes dn{from{transform:translateY(-76px)}to{transform:none}}
 /* ▲▲ 本景專屬 CSS ▲▲ */
 </style></head>
 <body>
 <div class="bg"></div><div class="aur a"></div><div class="aur b"></div><div class="grid"></div>
 <div class="stage" style="z-index:2;--dur:6.5s">
 <!-- ▼▼ 本景內容 ▼▼ -->
- <div class="kicker in" style="--d:.1s">SIMULATOR FIRST</div>
- <div class="h1 in" style="--d:.3s;font-size:76px;margin-top:14px">14 Simulated Wind Turbines</div>
+ <div class="new in" style="--d:.1s">✨ 最新功能</div>
+ <div class="h1 in" style="--d:.25s;font-size:80px;margin-top:10px">出發前，先看準備卡</div>
  <div class="wrap">
-  <div class="farm card pop" style="--d:.7s"><div class="tile"><i>✓</i>T01</div><div class="tile"><i>✓</i>T02</div><div class="tile"><i>✓</i>T03</div><div class="tile"><i>✓</i>T04</div><div class="tile"><i>✓</i>T05</div><div class="tile"><i>✓</i>T06</div><div class="tile"><i>✓</i>T07</div><div class="tile"><i>✓</i>T08</div><div class="tile"><i>✓</i>T09</div><div class="tile al"><i>⚠</i>T10</div><div class="tile"><i>✓</i>T11</div><div class="tile"><i>✓</i>T12</div><div class="tile"><i>✓</i>T13</div><div class="tile"><i>✓</i>T14</div></div>
-  <div class="facts">
-   <div class="fact card in" style="--d:1.1s"><div class="n">121</div><div class="l">live SCADA tags</div></div>
-   <div class="fact card in" style="--d:1.4s"><div class="n">315</div><div class="l">alarm codes in PLC protection</div></div>
-   <div class="fact card in" style="--d:1.7s"><div class="n">23</div><div class="l">injectable fault scenarios</div></div>
+  <div class="bc card in" style="--d:.5s"><div class="bh">📋 出發前準備卡<span>示意資料</span></div>
+   <div class="r in" style="--d:0.90s"><div class="ic">🚨</div><div class="t">本次事件</div><div class="s">警報碼與最後一筆機組狀態</div></div><div class="r in" style="--d:1.25s"><div class="ic">🗓️</div><div class="t">近 7 天</div><div class="s">同碼次數，同場有沒有一起發生</div></div><div class="r in" style="--d:1.60s"><div class="ic">📈</div><div class="t">相關訊號</div><div class="sg"><div><em>本機</em><i style="width:300px;background:#e2814f"></i></div><div><em>同場中位數</em><i style="width:190px;background:#5f9eb8"></i></div></div></div><div class="r in" style="--d:1.95s"><div class="ic">📖</div><div class="t">手冊</div><div class="s">手冊列的原因與處置</div></div><div class="r in" style="--d:2.30s"><div class="ic">🧾</div><div class="t">以前的工單</div><div class="s">這台機組修過什麼</div></div></div>
+  <div class="rt">
+   <div class="pr card in" style="--d:1.3s"><div class="b">只整理證據，不判定根因</div><div class="c">判斷留給現場工程師</div></div>
+   <div class="ins card in" style="--d:1.7s"><div class="h">🔎 例行巡檢卡</div><div class="c">有證據的項目往前排</div>
+    <div class="ls"><div class="it x"><span>葉片</span><span>注意</span></div><div class="it y"><span>項目 A</span></div><div class="it z"><span>項目 B</span></div></div></div>
   </div>
  </div>
 <!-- ▲▲ 本景內容 ▲▲ -->

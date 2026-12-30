@@ -3,7 +3,7 @@
      規則：1920×1080 固定；動畫從頁面載入 t=0 起算；禁止外連資源（file:// 離線渲染）。
      本地圖片放同層 assets/，用相對路徑 <img src="assets/shot_01.png">。
      每景只改 <title>、.stage 的 --dur、以及 <div class="stage"> 內的內容。 -->
-<html lang="zh-Hant"><head><meta charset="utf-8"><title>Outputs</title>
+<html lang="en"><head><meta charset="utf-8"><title>Briefing Card</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#15110d}
@@ -66,24 +66,49 @@ body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft Jhen
 .in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 .pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 /* ▼▼ 本景專屬 CSS ▼▼ */
-.cards{display:grid;grid-template-columns:repeat(2,700px);gap:34px;margin-top:50px}
-.oc{display:flex;gap:30px;align-items:center;padding:34px 40px;height:200px}
-.oc .ic{font-size:76px;width:100px;text-align:center}
-.oc .t{font-size:40px;font-weight:800}
-.oc .s{font-size:27px;color:rgba(246,239,227,.7);margin-top:10px;line-height:1.45}
+.h1{padding-bottom:10px}
+/* 本片配色：夜藍底 */
+html,body{background:#0d141a}
+.bg{background:radial-gradient(1200px 800px at 22% 18%,rgba(70,130,160,.22),transparent 62%),radial-gradient(1100px 760px at 80% 84%,rgba(217,173,91,.13),transparent 60%),linear-gradient(160deg,#15242d 0%,#0f1a21 58%,#0a1015 100%)}
+.card{background:linear-gradient(165deg,rgba(27,43,53,.95),rgba(15,24,31,.96));border-color:rgba(140,190,210,.24)}
+.chip{background:rgba(24,39,48,.9)}
+.new{display:inline-flex;align-items:center;gap:14px;padding:10px 26px;border-radius:999px;font-size:28px;font-weight:800;white-space:nowrap;background:linear-gradient(90deg,#d2602f,#d9903f);color:#fff8ec}
+.wrap{display:flex;gap:44px;margin-top:34px;align-items:stretch}
+.bc{width:900px;padding:30px 38px}
+.bh{display:flex;justify-content:space-between;align-items:center;font-size:34px;font-weight:900;padding-bottom:18px;border-bottom:2px solid rgba(140,190,210,.25)}
+.bh span{font-size:22px;font-weight:500;color:rgba(246,239,227,.6)}
+.r{display:flex;align-items:center;gap:22px;height:92px;border-bottom:1px solid rgba(140,190,210,.14)}
+.r:last-child{border:0}
+.r .ic{font-size:40px;width:54px;text-align:center}.r .t{font-size:29px;font-weight:800;width:255px;white-space:nowrap}.r .s{font-size:25px;color:rgba(246,239,227,.78);white-space:nowrap}
+.sg{flex:1;display:flex;flex-direction:column;gap:9px}
+.sg div{display:flex;align-items:center;gap:14px;font-size:21px;color:rgba(246,239,227,.8);white-space:nowrap}
+.sg em{font-style:normal;width:132px}.sg i{display:block;height:15px;border-radius:8px;animation:gw .9s ease-out both 2.1s}
+@keyframes gw{from{width:0}}
+.rt{width:640px;display:flex;flex-direction:column;gap:30px}
+.pr{padding:32px 36px}.pr .b{font-size:46px;font-weight:900;line-height:1.3;color:var(--gold)}.pr .c{font-size:27px;color:rgba(246,239,227,.8);margin-top:10px;line-height:1.5}
+.ins{flex:1;padding:28px 36px;position:relative}.ins .h{font-size:34px;font-weight:900}.ins .c{font-size:25px;color:rgba(246,239,227,.76);margin-top:4px}
+.ls{position:relative;height:216px;margin-top:20px}
+.it{position:absolute;left:0;right:0;height:62px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:27px;font-weight:700;background:rgba(140,190,210,.12);white-space:nowrap}
+.it.x{top:0;background:rgba(210,96,47,.32);border:1.5px solid #e58a5c;animation:up 1s cubic-bezier(.4,0,.2,1) 3.2s both}
+@keyframes up{from{transform:translateY(152px)}to{transform:none}}
+.it.y{top:76px;animation:dn 1s cubic-bezier(.4,0,.2,1) 3.2s both}.it.z{top:152px;animation:dn 1s cubic-bezier(.4,0,.2,1) 3.2s both}
+@keyframes dn{from{transform:translateY(-76px)}to{transform:none}}
 /* ▲▲ 本景專屬 CSS ▲▲ */
 </style></head>
 <body>
 <div class="bg"></div><div class="aur a"></div><div class="aur b"></div><div class="grid"></div>
 <div class="stage" style="z-index:2;--dur:6.5s">
 <!-- ▼▼ 本景內容 ▼▼ -->
- <div class="kicker in" style="--d:.1s">WHAT YOU GET</div>
- <div class="h1 in" style="--d:.3s;font-size:86px;margin-top:14px">管理與教學都用得上</div>
- <div class="cards">
-  <div class="oc card pop" style="--d:.7s"><div class="ic">💰</div><div><div class="t">成本模型</div><div class="s">LCOE、Monte Carlo、<br>20 年成本變動</div></div></div>
-  <div class="oc card pop" style="--d:1.0s"><div class="ic">📄</div><div><div class="t">月報與年度預算</div><div class="s">KPI 彙整，<br>一鍵輸出 PDF</div></div></div>
-  <div class="oc card pop" style="--d:1.3s"><div class="ic">📱</div><div><div class="t">現場手機頁</div><div class="s">輸入警報碼，<br>直接查維修手冊段落</div></div></div>
-  <div class="oc card pop" style="--d:1.6s"><div class="ic">🎯</div><div><div class="t">附標準答案的資料包</div><div class="s">擬真故障資料，<br>評測學生的 RAG 維修助手</div></div></div>
+ <div class="new in" style="--d:.1s">✨ NEW</div>
+ <div class="h1 in" style="--d:.25s;font-size:74px;margin-top:10px">Read the Briefing Before You Go</div>
+ <div class="wrap">
+  <div class="bc card in" style="--d:.5s"><div class="bh">📋 Pre-departure briefing<span>Sample</span></div>
+   <div class="r in" style="--d:0.90s"><div class="ic">🚨</div><div class="t">This event</div><div class="s">Alarm code and last turbine state</div></div><div class="r in" style="--d:1.25s"><div class="ic">🗓️</div><div class="t">Last 7 days</div><div class="s">Repeats here and across the farm</div></div><div class="r in" style="--d:1.60s"><div class="ic">📈</div><div class="t">Related signals</div><div class="sg"><div><em>Turbine</em><i style="width:300px;background:#e2814f"></i></div><div><em>Farm median</em><i style="width:190px;background:#5f9eb8"></i></div></div></div><div class="r in" style="--d:1.95s"><div class="ic">📖</div><div class="t">Manual</div><div class="s">Listed cause and rectification</div></div><div class="r in" style="--d:2.30s"><div class="ic">🧾</div><div class="t">Past orders</div><div class="s">What was repaired on this turbine</div></div></div>
+  <div class="rt">
+   <div class="pr card in" style="--d:1.3s"><div class="b">Evidence, not verdicts</div><div class="c">The field engineer makes the call</div></div>
+   <div class="ins card in" style="--d:1.7s"><div class="h">🔎 Routine inspection card</div><div class="c">Items with evidence move up</div>
+    <div class="ls"><div class="it x"><span>Blades</span><span>Check first</span></div><div class="it y"><span>Item A</span></div><div class="it z"><span>Item B</span></div></div></div>
+  </div>
  </div>
 <!-- ▲▲ 本景內容 ▲▲ -->
 </div>
