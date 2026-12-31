@@ -3,7 +3,7 @@
      規則：1920×1080 固定；動畫從頁面載入 t=0 起算；禁止外連資源（file:// 離線渲染）。
      本地圖片放同層 assets/，用相對路徑 <img src="assets/shot_01.png">。
      每景只改 <title>、.stage 的 --dur、以及 <div class="stage"> 內的內容。 -->
-<html lang="zh-Hant"><head><meta charset="utf-8"><title>外掛架構</title>
+<html lang="en"><head><meta charset="utf-8"><title>Edit engine</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#15110d}
@@ -27,7 +27,7 @@ body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft Jhen
 .mark b{color:var(--rust)}
 /* ── 鏡頭慢推（--dur 設成本景秒數） ── */
 .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
- --dur:7s;animation:cam var(--dur) ease-in-out both}
+ --dur:6.5s;animation:cam var(--dur) ease-in-out both}
 @keyframes cam{from{transform:scale(1)}to{transform:scale(1.05)}}
 /* ── 字體系統 ── */
 .kicker{font-size:30px;font-weight:700;letter-spacing:.5em;text-indent:.5em;color:var(--gold);text-transform:uppercase}
@@ -67,38 +67,51 @@ body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft Jhen
 .pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 /* ▼▼ 本景專屬 CSS ▼▼ */
 
-.pipe{display:flex;align-items:stretch;margin-top:70px}
-.st{width:330px;padding:30px 24px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;opacity:.25;animation:lit .6s ease forwards;animation-delay:var(--d)}
-@keyframes lit{to{opacity:1;border-color:rgba(210,96,47,.75);box-shadow:0 0 40px rgba(210,96,47,.28),0 30px 80px rgba(0,0,0,.55)}}
-.st .ic{font-size:60px}
-.st .n{font-size:34px;font-weight:900;white-space:nowrap}
-.st .d{font-size:25px;color:rgba(246,239,227,.75);line-height:1.45}
-.lk{width:50px;align-self:center;height:6px;background:rgba(217,173,91,.2);position:relative;overflow:hidden}
-.lk::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:fill .4s ease forwards;animation-delay:var(--d)}
-@keyframes fill{to{transform:scaleX(1)}}
-.note{margin-top:56px;font-size:32px;color:rgba(246,239,227,.8)}
+.bg{background:radial-gradient(1200px 800px at 20% 16%,rgba(70,120,170,.26),transparent 62%),radial-gradient(1100px 760px at 82% 86%,rgba(217,173,91,.13),transparent 60%),linear-gradient(160deg,#16222f 0%,#0f1822 58%,#090f16 100%)}
+.aur.a{background:radial-gradient(circle,rgba(78,132,186,.32),transparent 62%)}
+.new{display:inline-block;padding:8px 22px;border-radius:10px;background:var(--rust);color:#fff;font-size:26px;font-weight:900;letter-spacing:.08em;white-space:nowrap}
+.h1{padding-bottom:.16em;margin-bottom:-.12em}
+.top{display:flex;align-items:center;gap:26px}.top .kicker{letter-spacing:.3em;text-indent:0}
+.card{background:linear-gradient(165deg,rgba(33,48,64,.95),rgba(18,28,39,.96))}
+.chip{background:rgba(27,41,56,.9)}
+.win{background:#fbfcfd;color:#1c2733;border-radius:20px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55);position:relative}
+.bar{height:58px;background:#e8edf2;display:flex;align-items:center;gap:12px;padding:0 24px;font-size:25px;font-weight:700;color:#3a4856}
+.bar i{width:15px;height:15px;border-radius:50%;background:#c5ced7}.bar span{margin-left:14px}
+.bar em{margin-left:auto;font-style:normal;font-weight:400;font-size:22px;color:#64727f}
+.tb{display:flex;gap:10px;padding:14px 24px;border-bottom:1.5px solid #dde4ea}
+.b{padding:7px 17px;border:1.5px solid #cfd8e0;border-radius:9px;font-size:23px;background:#fff;white-space:nowrap}
+.b.hit{animation:hit .7s ease both;animation-delay:var(--d)}
+@keyframes hit{0%,100%{background:#fff;border-color:#cfd8e0;color:#1c2733}35%{background:#2f6fd0;border-color:#2f6fd0;color:#fff}}
+.feat{display:flex;align-items:center;gap:18px;font-size:32px;font-weight:700;white-space:nowrap}
+.feat .ic{width:66px;height:66px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;background:rgba(217,173,91,.16);border:1.5px solid rgba(217,173,91,.4);color:var(--gold);font-weight:900}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes out{to{opacity:0}}
+
+.fl{display:flex;align-items:center;margin-top:46px}
+.s{width:350px;padding:26px 20px;text-align:center}.s .n{font-size:35px;font-weight:900;white-space:nowrap}.s .k{font-size:25px;color:rgba(246,239,227,.75);margin-top:8px;white-space:nowrap}
+.lk{width:70px;height:6px;background:rgba(217,173,91,.2);position:relative}.lk::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:fill .4s ease var(--d) forwards}@keyframes fill{to{transform:scaleX(1)}}
+.five{display:flex;gap:24px;margin-top:46px}
+.q{width:310px;height:270px;padding:26px 26px;border-top:8px solid var(--c)}
+.q .t{font-size:42px;font-weight:900;color:var(--c)}.q .l{font-size:29px;line-height:1.55;margin-top:12px;white-space:nowrap}
+.safe{display:flex;gap:22px;margin-top:42px;align-items:center;font-size:29px;white-space:nowrap}
 
 /* ▲▲ 本景專屬 CSS ▲▲ */
 </style></head>
 <body>
 <div class="bg"></div><div class="aur a"></div><div class="aur b"></div><div class="grid"></div>
-<!-- 粒子層：開場/結尾景保留，功能景可刪 -->
-
-<div class="stage" style="z-index:2;--dur:6.5s">
+<div class="stage" style="z-index:2">
 <!-- ▼▼ 本景內容 ▼▼ -->
 
- <div class="kicker in" style="--d:.1s">PLUG-IN ARCHITECTURE</div>
- <div class="h1 in" style="--d:.3s;font-size:88px;margin-top:18px">一種格式，一個外掛</div>
- <div class="pipe">
-  <div class="st card" style="--d:.9s"><div class="ic">🧩</div><div class="n">格式外掛</div><div class="d">每種格式<br>一個 Handler</div></div>
-  <div class="lk" style="--d:1.4s"></div>
-  <div class="st card" style="--d:1.6s"><div class="ic">⚙️</div><div class="n">核心函式庫</div><div class="d">辨識・模型<br>轉換路徑搜尋</div></div>
-  <div class="lk" style="--d:2.1s"></div>
-  <div class="st card" style="--d:2.3s"><div class="ic">⌨️</div><div class="n">命令列</div><div class="d">批次處理<br>腳本呼叫</div></div>
-  <div class="lk" style="--d:2.8s"></div>
-  <div class="st card" style="--d:3.0s"><div class="ic">🌐</div><div class="n">API／網頁</div><div class="d">REST 服務<br>線上預覽</div></div>
+ <div class="top in" style="--d:.1s"><div class="kicker">EDIT API</div><span class="new">NEW</span></div>
+ <div class="h1 in" style="--d:.3s;font-size:76px;margin-top:14px">One edit engine, five formats</div>
+ <div class="fl">
+  <div class="s card in" style="--d:.8s"><div class="n">Send operations</div><div class="k">From web or code</div></div>
+  <div class="lk" style="--d:1.2s"></div>
+  <div class="s card in" style="--d:1.3s"><div class="n">Apply as a batch</div><div class="k">All or nothing</div></div>
+  <div class="lk" style="--d:1.7s"></div>
+  <div class="s card in" style="--d:1.8s"><div class="n">Version snapshot</div><div class="k">Undo and redo anytime</div></div>
  </div>
- <div class="note in" style="--d:3.6s">封閉格式（DWG、舊版 Office）<span class="accent">先轉開放格式再處理</span></div>
+ <div class="five"><div class="q card in" style="--d:2.3s;--c:#7fb0e6"><div class="t">Word</div><div class="l">Find & replace<br>Tables & TOC<br>Accept revisions</div></div><div class="q card in" style="--d:2.5s;--c:#8fd0b0"><div class="t">Excel</div><div class="l">Sort & dedupe<br>Charts<br>Pivot tables</div></div><div class="q card in" style="--d:2.7s;--c:#f09a72"><div class="t">PowerPoint</div><div class="l">Reorder slides<br>Tables & charts<br>Themes</div></div><div class="q card in" style="--d:2.9s;--c:#e88080"><div class="t">PDF</div><div class="l">Watermarks<br>Page numbers<br>Form filling</div></div><div class="q card in" style="--d:3.1s;--c:#d9ad5b"><div class="t">CAD DXF</div><div class="l">Layers<br>Entities & blocks<br>Dimensions</div></div></div>
+ <div class="safe in" style="--d:3.8s"><span class="badge g">Upload safety</span>ZIP-bomb guard · macro stripping · rate limits</div>
 <!-- ▲▲ 本景內容 ▲▲ -->
 </div>
 <div class="mark">DOF Lab<b>.</b> · doflab.cc</div>

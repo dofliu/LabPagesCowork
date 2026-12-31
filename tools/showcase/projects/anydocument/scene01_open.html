@@ -3,7 +3,7 @@
      規則：1920×1080 固定；動畫從頁面載入 t=0 起算；禁止外連資源（file:// 離線渲染）。
      本地圖片放同層 assets/，用相對路徑 <img src="assets/shot_01.png">。
      每景只改 <title>、.stage 的 --dur、以及 <div class="stage"> 內的內容。 -->
-<html lang="zh-Hant"><head><meta charset="utf-8"><title>開場</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>AnyDocument</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#15110d}
@@ -67,8 +67,32 @@ body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft Jhen
 .pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
 /* ▼▼ 本景專屬 CSS ▼▼ */
 
-.fmts{display:flex;gap:18px;margin-top:64px}
-.fmts .badge{font-size:30px}
+.bg{background:radial-gradient(1200px 800px at 20% 16%,rgba(70,120,170,.26),transparent 62%),radial-gradient(1100px 760px at 82% 86%,rgba(217,173,91,.13),transparent 60%),linear-gradient(160deg,#16222f 0%,#0f1822 58%,#090f16 100%)}
+.aur.a{background:radial-gradient(circle,rgba(78,132,186,.32),transparent 62%)}
+.new{display:inline-block;padding:8px 22px;border-radius:10px;background:var(--rust);color:#fff;font-size:26px;font-weight:900;letter-spacing:.08em;white-space:nowrap}
+.h1{padding-bottom:.16em;margin-bottom:-.12em}
+.top{display:flex;align-items:center;gap:26px}.top .kicker{letter-spacing:.3em;text-indent:0}
+.card{background:linear-gradient(165deg,rgba(33,48,64,.95),rgba(18,28,39,.96))}
+.chip{background:rgba(27,41,56,.9)}
+.win{background:#fbfcfd;color:#1c2733;border-radius:20px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55);position:relative}
+.bar{height:58px;background:#e8edf2;display:flex;align-items:center;gap:12px;padding:0 24px;font-size:25px;font-weight:700;color:#3a4856}
+.bar i{width:15px;height:15px;border-radius:50%;background:#c5ced7}.bar span{margin-left:14px}
+.bar em{margin-left:auto;font-style:normal;font-weight:400;font-size:22px;color:#64727f}
+.tb{display:flex;gap:10px;padding:14px 24px;border-bottom:1.5px solid #dde4ea}
+.b{padding:7px 17px;border:1.5px solid #cfd8e0;border-radius:9px;font-size:23px;background:#fff;white-space:nowrap}
+.b.hit{animation:hit .7s ease both;animation-delay:var(--d)}
+@keyframes hit{0%,100%{background:#fff;border-color:#cfd8e0;color:#1c2733}35%{background:#2f6fd0;border-color:#2f6fd0;color:#fff}}
+.feat{display:flex;align-items:center;gap:18px;font-size:32px;font-weight:700;white-space:nowrap}
+.feat .ic{width:66px;height:66px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;background:rgba(217,173,91,.16);border:1.5px solid rgba(217,173,91,.4);color:var(--gold);font-weight:900}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes out{to{opacity:0}}
+
+.tri{display:flex;gap:34px;margin-top:66px}
+.m{width:430px;padding:26px 30px;display:flex;align-items:center;gap:22px;text-align:left}
+.m .g{width:104px;height:84px;border-radius:12px;background:#fbfcfd;flex:none;padding:12px;display:grid;gap:5px}
+.m .g.s{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}.m .g.s b{background:#d5dee7;border-radius:2px}.m .g.s b.h{background:#2f6fd0}
+.m .g.p{grid-template-columns:repeat(3,1fr)}.m .g.p b{border:2px solid #b7c3cf;border-radius:3px}.m .g.p b.h{background:#d2602f;border-color:#d2602f}
+.m .g.v{grid-template-columns:20px 1fr}.m .g.v b{background:#d5dee7;border-radius:3px}.m .g.v b.h{background:#5f9e86}
+.m .n{font-size:34px;font-weight:900;white-space:nowrap}.m .k{font-size:25px;color:rgba(246,239,227,.72);white-space:nowrap;margin-top:4px}
 
 /* ▲▲ 本景專屬 CSS ▲▲ */
 </style></head>
@@ -88,20 +112,16 @@ function draw(){const t=performance.now()/1000;cx.clearRect(0,0,1920,1080);
  requestAnimationFrame(draw);}
 requestAnimationFrame(draw);
 </script>
-<div class="stage" style="z-index:2;--dur:7s">
+<div class="stage" style="z-index:2">
 <!-- ▼▼ 本景內容 ▼▼ -->
 
- <div class="kicker in" style="--d:.15s">DOF LAB · 文件自動化</div>
- <div class="h1 pop" style="--d:.5s;margin-top:30px;font-size:168px">AnyDocument</div>
- <div class="sub in" style="--d:1.2s;margin-top:36px">一套系統，開啟・檢視・編輯・轉換<span class="accent">各種文件格式</span></div>
- <div class="fmts">
-  <span class="badge in" style="--d:2.0s">DOCX</span>
-  <span class="badge in" style="--d:2.15s">XLSX</span>
-  <span class="badge in" style="--d:2.3s">PPTX</span>
-  <span class="badge in" style="--d:2.45s">PDF</span>
-  <span class="badge g in" style="--d:2.6s">CSV</span>
-  <span class="badge g in" style="--d:2.75s">JSON</span>
-  <span class="badge g in" style="--d:2.9s">DXF／DWG</span>
+ <div class="top in" style="--d:.15s"><div class="kicker">DOF LAB · 文件自動化</div><span class="new">最新功能</span></div>
+ <div class="h1 pop" style="--d:.5s;margin-top:26px;font-size:168px">AnyDocument</div>
+ <div class="sub in" style="--d:1.2s;margin-top:26px;font-size:44px">打開瀏覽器，就能<span class="accent">檢視與編輯</span>文件</div>
+ <div class="tri">
+  <div class="m card in" style="--d:2.0s"><div class="g s"><b></b><b></b><b></b><b></b><b class="h"></b><b></b><b></b><b></b><b></b></div><div><div class="n">網頁試算表</div><div class="k">公式・工作表・格式</div></div></div>
+  <div class="m card in" style="--d:2.3s"><div class="g p"><b></b><b class="h"></b><b></b></div><div><div class="n">PDF 頁面編輯</div><div class="k">排序・合併・註解</div></div></div>
+  <div class="m card in" style="--d:2.6s"><div class="g v"><b></b><b class="h"></b></div><div><div class="n">通用檢視器</div><div class="k">縮圖・縮放・搜尋</div></div></div>
  </div>
 <!-- ▲▲ 本景內容 ▲▲ -->
 </div>

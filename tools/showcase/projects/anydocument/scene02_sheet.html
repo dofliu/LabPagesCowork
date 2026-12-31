@@ -1,0 +1,140 @@
+<!doctype html>
+<!-- doflab.cc 專案動畫 · 場景模板（品牌版：暖墨底 + 燒赭/暖金/深林綠）
+     規則：1920×1080 固定；動畫從頁面載入 t=0 起算；禁止外連資源（file:// 離線渲染）。
+     本地圖片放同層 assets/，用相對路徑 <img src="assets/shot_01.png">。
+     每景只改 <title>、.stage 的 --dur、以及 <div class="stage"> 內的內容。 -->
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>網頁試算表</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#15110d}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#f6efe3;position:relative}
+/* 品牌色 */
+:root{--paper:#faf6ef;--rust:#d2602f;--rust-deep:#b4451f;--gold:#d9ad5b;--forest:#5f9e86;--ink:#15110d}
+/* ── 背景：暖墨底 + 燒赭/暖金光暈 + 紙紋格線 + 暗角 ── */
+.bg{position:absolute;inset:0;background:
+ radial-gradient(1200px 800px at 22% 18%,rgba(210,96,47,.17),transparent 62%),
+ radial-gradient(1100px 760px at 80% 84%,rgba(217,173,91,.14),transparent 60%),
+ linear-gradient(160deg,#241c15 0%,#15110d 58%,#0d0a07 100%)}
+.aur{position:absolute;width:1500px;height:1500px;border-radius:50%;filter:blur(90px);opacity:.45;mix-blend-mode:screen}
+.aur.a{background:radial-gradient(circle,rgba(210,96,47,.30),transparent 62%);left:-460px;top:-560px;animation:drift1 22s ease-in-out infinite alternate}
+.aur.b{background:radial-gradient(circle,rgba(95,158,134,.26),transparent 62%);right:-520px;bottom:-620px;animation:drift2 26s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(150px,90px) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-130px,-80px) scale(1.08)}}
+.vig{position:absolute;inset:0;background:radial-gradient(1600px 1000px at 50% 46%,transparent 58%,rgba(0,0,0,.5) 100%);pointer-events:none}
+.grid{position:absolute;inset:0;opacity:.045;background-image:linear-gradient(rgba(246,239,227,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(246,239,227,.5) 1px,transparent 1px);background-size:64px 64px}
+/* 左下品牌浮水印（每景都在，維持系列感） */
+.mark{position:absolute;left:64px;bottom:48px;z-index:4;font-size:26px;font-weight:700;letter-spacing:.08em;color:rgba(246,239,227,.55)}
+.mark b{color:var(--rust)}
+/* ── 鏡頭慢推（--dur 設成本景秒數） ── */
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ --dur:6.5s;animation:cam var(--dur) ease-in-out both}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.05)}}
+/* ── 字體系統 ── */
+.kicker{font-size:30px;font-weight:700;letter-spacing:.5em;text-indent:.5em;color:var(--gold);text-transform:uppercase}
+.h1{font-size:112px;font-weight:900;line-height:1.14;text-align:center;letter-spacing:.01em;
+ background:linear-gradient(100deg,#fff8ec 18%,#f0c98a 52%,#e58a5c 84%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 8px 40px rgba(210,96,47,.22))}
+.sub{font-size:40px;font-weight:400;color:rgba(246,239,227,.8);text-align:center;line-height:1.6}
+.accent{color:var(--gold);font-weight:700}
+/* ── 元件 ── */
+.chip{display:inline-flex;align-items:center;gap:16px;padding:20px 38px;border-radius:999px;font-size:36px;font-weight:700;white-space:nowrap;
+ background:rgba(40,31,23,.85);border:1.5px solid rgba(217,173,91,.28);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.card{background:linear-gradient(165deg,rgba(44,34,25,.94),rgba(24,19,14,.95));border:1.5px solid rgba(217,173,91,.22);
+ border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.badge{display:inline-block;padding:12px 26px;border-radius:12px;font-size:28px;font-weight:700;white-space:nowrap;
+ background:rgba(210,96,47,.15);border:1.5px solid rgba(210,96,47,.5);color:#f3a57e}
+.badge.g{background:rgba(95,158,134,.15);border-color:rgba(95,158,134,.5);color:#9fd6c1}
+/* ── 真實素材版位 ── */
+.shot{width:1400px;max-height:760px;border-radius:22px;overflow:hidden;background:#100c09;
+ border:1.5px solid rgba(217,173,91,.25);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.shot img{display:block;width:100%;height:auto}
+.frame{width:480px;height:480px;border-radius:26px;overflow:hidden;background:#100c09;border:1.5px solid rgba(217,173,91,.22);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.logo{height:130px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+.hero-img{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);opacity:.36;filter:saturate(.8) contrast(.95)}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;--scrim:.78;
+ background:radial-gradient(1400px 900px at 50% 46%,rgba(13,10,7,calc(var(--scrim)*.55)),transparent 70%),
+ linear-gradient(180deg,rgba(21,17,13,calc(var(--scrim)*.9)),rgba(13,10,7,var(--scrim)))}
+/* ── 進場動畫工具類（--d 控延遲；注意：結尾 transform 會蓋掉 translate 置中） ── */
+.in{opacity:0;animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .8s cubic-bezier(.2,1.4,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+.glow{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 18px rgba(210,96,47,.25))}50%{filter:drop-shadow(0 0 42px rgba(210,96,47,.55))}}
+.in.glow{animation:rise 1s cubic-bezier(.16,1,.3,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
+.pop.glow{animation:pop .8s cubic-bezier(.2,1.4,.35,1) var(--d,0s) both,glow 2.6s ease-in-out infinite}
+/* ▼▼ 本景專屬 CSS ▼▼ */
+
+.bg{background:radial-gradient(1200px 800px at 20% 16%,rgba(70,120,170,.26),transparent 62%),radial-gradient(1100px 760px at 82% 86%,rgba(217,173,91,.13),transparent 60%),linear-gradient(160deg,#16222f 0%,#0f1822 58%,#090f16 100%)}
+.aur.a{background:radial-gradient(circle,rgba(78,132,186,.32),transparent 62%)}
+.new{display:inline-block;padding:8px 22px;border-radius:10px;background:var(--rust);color:#fff;font-size:26px;font-weight:900;letter-spacing:.08em;white-space:nowrap}
+.h1{padding-bottom:.16em;margin-bottom:-.12em}
+.top{display:flex;align-items:center;gap:26px}.top .kicker{letter-spacing:.3em;text-indent:0}
+.card{background:linear-gradient(165deg,rgba(33,48,64,.95),rgba(18,28,39,.96))}
+.chip{background:rgba(27,41,56,.9)}
+.win{background:#fbfcfd;color:#1c2733;border-radius:20px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55);position:relative}
+.bar{height:58px;background:#e8edf2;display:flex;align-items:center;gap:12px;padding:0 24px;font-size:25px;font-weight:700;color:#3a4856}
+.bar i{width:15px;height:15px;border-radius:50%;background:#c5ced7}.bar span{margin-left:14px}
+.bar em{margin-left:auto;font-style:normal;font-weight:400;font-size:22px;color:#64727f}
+.tb{display:flex;gap:10px;padding:14px 24px;border-bottom:1.5px solid #dde4ea}
+.b{padding:7px 17px;border:1.5px solid #cfd8e0;border-radius:9px;font-size:23px;background:#fff;white-space:nowrap}
+.b.hit{animation:hit .7s ease both;animation-delay:var(--d)}
+@keyframes hit{0%,100%{background:#fff;border-color:#cfd8e0;color:#1c2733}35%{background:#2f6fd0;border-color:#2f6fd0;color:#fff}}
+.feat{display:flex;align-items:center;gap:18px;font-size:32px;font-weight:700;white-space:nowrap}
+.feat .ic{width:66px;height:66px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;background:rgba(217,173,91,.16);border:1.5px solid rgba(217,173,91,.4);color:var(--gold);font-weight:900}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes out{to{opacity:0}}
+
+.row{display:flex;gap:56px;align-items:center;margin-top:40px}
+.sheet{width:1180px;height:584px}
+.fx{display:flex;height:62px;border-bottom:1.5px solid #dde4ea;font-size:29px;align-items:center;font-family:"DejaVu Sans Mono","Noto Sans Mono CJK TC",monospace}
+.fx .nb{width:120px;text-align:center;border-right:1.5px solid #dde4ea;height:100%;line-height:62px;position:relative}
+.fx .f{padding:0 18px;color:#64727f;font-style:italic}.fx .v{position:relative;flex:1;height:100%;line-height:62px}
+.fx .v span,.nb span{position:absolute;left:0;white-space:nowrap}.nb span{width:100%}
+.ty{overflow:hidden;width:0;animation:ty .9s steps(11) 1.5s forwards,out .2s linear 3.7s forwards}@keyframes ty{to{width:11.2ch}}
+.f2{opacity:0;animation:fade .3s linear 3.8s forwards}.f2 b{background:#ffe1b8;color:#b4451f;border-radius:6px;padding:4px 3px}
+.g{position:relative;height:460px;font-size:29px}
+.g div{position:absolute;height:64px;line-height:62px;border-right:1.5px solid #e3e9ee;border-bottom:1.5px solid #e3e9ee}
+.c0{left:0;width:70px;text-align:center;background:#eff3f6;color:#64727f}
+.c1{left:70px;width:290px;padding-left:20px}.c2{left:360px;width:270px}.c3{left:630px;width:270px}.c4{left:900px;width:280px}
+.c2,.c3,.c4{text-align:right;padding-right:22px}
+.hd{background:#eff3f6;color:#64727f;text-align:center!important;padding:0!important}
+.hh{font-weight:700;background:#f8fafb}
+.dn{background:#fbfcfd;z-index:2;animation:dn .55s cubic-bezier(.4,0,.2,1) 3.1s both}@keyframes dn{to{transform:translateY(64px)}}
+.nr{background:#fff3df;opacity:0;animation:fade .3s linear 3.6s forwards}
+.tot{font-weight:900;background:#fbfcfd}
+.tot span{position:absolute;right:22px;opacity:0}
+.a1{animation:fade .25s linear var(--d) forwards,out .15s linear 4.0s forwards}.a2{animation:fade .3s linear 4.1s forwards;color:#b4451f}
+.sel{border:4px solid #2f6fd0!important;left:358px;width:274px;z-index:3;background:transparent}
+.fs{display:flex;flex-direction:column;gap:30px;width:430px}
+.demo{position:absolute;right:20px;bottom:10px;font-size:20px;color:#8a97a3}
+
+/* ▲▲ 本景專屬 CSS ▲▲ */
+</style></head>
+<body>
+<div class="bg"></div><div class="aur a"></div><div class="aur b"></div><div class="grid"></div>
+<div class="stage" style="z-index:2">
+<!-- ▼▼ 本景內容 ▼▼ -->
+
+ <div class="top in" style="--d:.1s"><div class="kicker">WEB SPREADSHEET</div><span class="new">NEW</span></div>
+ <div class="h1 in" style="--d:.3s;font-size:84px;margin-top:14px">插入一列，公式自動跟著改</div>
+ <div class="row">
+  <div class="sheet win in" style="--d:.6s">
+   <div class="bar"><i></i><i></i><i></i><span>發電量.xlsx</span><em>示意資料</em></div>
+   <div class="fx"><div class="nb"><span style="animation:out .2s linear 3.2s forwards">B5</span><span class="f2" style="animation-delay:3.4s">B6</span></div><div class="f">fx</div><div class="v"><span class="ty">=SUM(B2:B4)</span><span class="f2">=SUM(B2:<b>B5</b>)</span></div></div>
+   <div class="g"><div class="c0 hd" style="top:0"></div><div class="c1 hd" style="top:0">A</div><div class="c2 hd" style="top:0">B</div><div class="c3 hd" style="top:0">C</div><div class="c4 hd" style="top:0">D</div><div class="c0" style="top:64px">1</div><div class="c0" style="top:128px">2</div><div class="c0" style="top:192px">3</div><div class="c0" style="top:256px">4</div><div class="c0" style="top:320px">5</div><div class="c0" style="top:384px">6</div><div class="c1 hh" style="top:64px">設備</div><div class="c2 hh" style="top:64px">一月</div><div class="c3 hh" style="top:64px">二月</div><div class="c4 hh" style="top:64px">合計</div><div class="c1 " style="top:128px">風機 A</div><div class="c2 " style="top:128px">120</div><div class="c3 " style="top:128px">132</div><div class="c4 " style="top:128px">252</div><div class="c1 " style="top:192px">風機 B</div><div class="c2 " style="top:192px">98</div><div class="c3 " style="top:192px">105</div><div class="c4 " style="top:192px">203</div><div class="c1 nr" style="top:256px">風機 D</div><div class="c2 nr" style="top:256px">110</div><div class="c3 nr" style="top:256px">118</div><div class="c4 nr" style="top:256px">228</div><div class="c1 dn" style="top:256px">風機 C</div><div class="c2 dn" style="top:256px">143</div><div class="c3 dn" style="top:256px">150</div><div class="c4 dn" style="top:256px">293</div><div class="c1 tot dn" style="top:320px">總計</div><div class="c2 tot dn" style="top:320px"><span class="a1" style="--d:2.5s">361</span><span class="a2">471</span></div><div class="c3 tot dn" style="top:320px"><span class="a1" style="--d:2.65s">387</span><span class="a2">505</span></div><div class="c4 tot dn" style="top:320px"><span class="a1" style="--d:2.8s">748</span><span class="a2">976</span></div><div class="sel dn" style="top:318px;height:67px"></div></div>
+  </div>
+  <div class="fs">
+   <div class="feat in" style="--d:1.2s"><span class="ic">fx</span>公式列即時計算</div>
+   <div class="feat in" style="--d:3.0s"><span class="ic">＋</span>插入／刪除列欄</div>
+   <div class="feat in" style="--d:4.1s"><span class="ic">⧉</span>儲存格複製貼上</div>
+   <div class="feat in" style="--d:4.4s"><span class="ic">❄</span>凍結窗格・合併</div>
+   <div class="feat in" style="--d:4.7s"><span class="ic">↶</span>復原與重做</div>
+  </div>
+ </div>
+<!-- ▲▲ 本景內容 ▲▲ -->
+</div>
+<div class="mark">DOF Lab<b>.</b> · doflab.cc</div>
+<div class="vig" style="z-index:3"></div>
+</body></html>

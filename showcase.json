@@ -1,7 +1,31 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "_note": "專案動畫展示；每筆對應 assets/showcase/<id>.mp4 與封面。由 tools/showcase/site_update.py 維護。",
   "items": [
+    {
+      "id": "anydocument",
+      "title": "AnyDocument 萬用文件",
+      "tagline": "瀏覽器就能編輯試算表與 PDF",
+      "category": "personal_tools",
+      "date": "2027-01-01",
+      "video": "assets/showcase/anydocument.mp4",
+      "cover": "assets/showcase/anydocument.jpg",
+      "source_type": "repo",
+      "source_url": "https://github.com/dofliu/AnyDocument",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "TypeScript",
+        "Vite",
+        "pypdf"
+      ],
+      "repo": "dofliu/AnyDocument",
+      "duration": 30.1,
+      "title_en": "AnyDocument",
+      "tagline_en": "Edit spreadsheets and PDFs right in your browser",
+      "video_en": "assets/showcase/anydocument.en.mp4",
+      "cover_en": "assets/showcase/anydocument.en.jpg"
+    },
     {
       "id": "windmindom",
       "title": "風心智離岸風場運維平台",
@@ -1104,30 +1128,6 @@
       "tagline_en": "Ten energy topics explained with storyboard animations",
       "video_en": "assets/showcase/renewable-energy-animations.en.mp4",
       "cover_en": "assets/showcase/renewable-energy-animations.en.jpg"
-    },
-    {
-      "id": "anydocument",
-      "title": "AnyDocument 萬用文件",
-      "tagline": "一套系統開啟與轉換各種文件格式",
-      "category": "personal_tools",
-      "date": "2026-10-28",
-      "video": "assets/showcase/anydocument.mp4",
-      "cover": "assets/showcase/anydocument.jpg",
-      "source_type": "repo",
-      "source_url": "https://github.com/dofliu/AnyDocument",
-      "tech": [
-        "Python",
-        "Typer",
-        "FastAPI",
-        "python-docx",
-        "pypdf"
-      ],
-      "repo": "dofliu/AnyDocument",
-      "duration": 30.1,
-      "title_en": "AnyDocument",
-      "tagline_en": "One system to open and convert every document format",
-      "video_en": "assets/showcase/anydocument.en.mp4",
-      "cover_en": "assets/showcase/anydocument.en.jpg"
     },
     {
       "id": "creative-wind-rotor-lab",
